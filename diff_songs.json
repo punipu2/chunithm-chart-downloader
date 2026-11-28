@@ -2180,5 +2180,52 @@
       "url": "https://sdvx.in/chunithm/_/viewer.php?id=11067&diff=mst",
       "youtube_id": "6vZrAYP9Ipc"
     }
+  ],
+  "Mate - 2026/11/26": [
+    {
+      "id": "11077",
+      "chart_code": "mst",
+      "name": "星界のプレアデス",
+      "diff": "MAS",
+      "level": "13",
+      "url": "https://sdvx.in/chunithm/_/viewer.php?id=11077&diff=mst",
+      "youtube_id": "0AYVzeU51rk"
+    },
+    {
+      "id": "11077",
+      "chart_code": "ult",
+      "name": "星界のプレアデス",
+      "diff": "ULT",
+      "level": "_15+",
+      "url": "https://sdvx.in/chunithm/_/viewer.php?id=11077&diff=ult",
+      "youtube_id": ""
+    },
+    {
+      "id": "11076",
+      "chart_code": "mst",
+      "name": "EVERYTHING I CAN LAYER",
+      "diff": "MAS",
+      "level": "15",
+      "url": "https://sdvx.in/chunithm/_/viewer.php?id=11076&diff=mst",
+      "youtube_id": "oVWNMAjUUW0"
+    },
+    {
+      "id": "11075",
+      "chart_code": "mst",
+      "name": "Blur ℃ircuit",
+      "diff": "MAS",
+      "level": "15",
+      "url": "https://sdvx.in/chunithm/_/viewer.php?id=11075&diff=mst",
+      "youtube_id": "moE3tIrnves"
+    },
+    {
+      "id": "11074",
+      "chart_code": "mst",
+      "name": "PEACE BREAKER",
+      "diff": "MAS",
+      "level": "15",
+      "url": "https://sdvx.in/chunithm/_/viewer.php?id=11074&diff=mst",
+      "youtube_id": "SEjJYgD-c6g"
+    }
   ]
 }
