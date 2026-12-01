@@ -2241,7 +2241,7 @@
       "chart_code": "ult",
       "name": "星界のプレアデス",
       "diff": "ULT",
-      "level": "_15+",
+      "level": "15+",
       "url": "https://sdvx.in/chunithm/_/viewer.php?id=11077&diff=ult",
       "youtube_id": ""
     },
@@ -2271,6 +2271,33 @@
       "level": "15",
       "url": "https://sdvx.in/chunithm/_/viewer.php?id=11074&diff=mst",
       "youtube_id": "SEjJYgD-c6g"
+    },
+    {
+      "id": "316",
+      "chart_code": "we",
+      "name": "アージェントシンメトリー",
+      "diff": "WE",
+      "level": "両2",
+      "url": "https://sdvx.in/chunithm/_/viewer.php?id=316&diff=we",
+      "youtube_id": "H8_vAbOhmOg"
+    },
+    {
+      "id": "317",
+      "chart_code": "we",
+      "name": "Aleph-0",
+      "diff": "WE",
+      "level": "両3",
+      "url": "https://sdvx.in/chunithm/_/viewer.php?id=317&diff=we",
+      "youtube_id": "igoTeDhEr5c"
+    },
+    {
+      "id": "318",
+      "chart_code": "we",
+      "name": "サドマミホリック",
+      "diff": "WE",
+      "level": "両5",
+      "url": "https://sdvx.in/chunithm/_/viewer.php?id=318&diff=we",
+      "youtube_id": "SfJrxHbA0sI"
     }
   ]
 }

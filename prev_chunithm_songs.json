@@ -7529,6 +7529,81 @@
     "source_level": "狂3"
   },
   {
+    "id": "316",
+    "chart_code": "we",
+    "name": "アージェントシンメトリー",
+    "bpm": 172,
+    "chain": 2364,
+    "composer": "Sta feat.b",
+    "notes_designer": "",
+    "level": "両2",
+    "url": "https://sdvx.in/chunithm/_/viewer.php?id=316&diff=we",
+    "genre": "WORLD'S END",
+    "diff": "WE",
+    "youtube_id": "H8_vAbOhmOg",
+    "youtube_ids": [
+      "gCewLMIDi08",
+      "H8_vAbOhmOg"
+    ],
+    "title_search_hira": "あーじぇんとしんめとりー",
+    "artist_search_hira": "すた",
+    "title_search_abc": "argent symmetry",
+    "artist_search_abc": "sta b",
+    "source_deleted": false,
+    "logo": "ch11",
+    "source_level": "両2"
+  },
+  {
+    "id": "317",
+    "chart_code": "we",
+    "name": "Aleph-0",
+    "bpm": 250,
+    "chain": 2641,
+    "composer": "LeaF",
+    "notes_designer": "",
+    "level": "両3",
+    "url": "https://sdvx.in/chunithm/_/viewer.php?id=317&diff=we",
+    "genre": "WORLD'S END",
+    "diff": "WE",
+    "youtube_id": "igoTeDhEr5c",
+    "youtube_ids": [
+      "YYehqtKx64U",
+      "igoTeDhEr5c"
+    ],
+    "title_search_hira": "あれふぜろ",
+    "artist_search_hira": "りーふ",
+    "title_search_abc": "aleph0",
+    "artist_search_abc": "leaf",
+    "source_deleted": false,
+    "logo": "ch11",
+    "source_level": "両3"
+  },
+  {
+    "id": "318",
+    "chart_code": "we",
+    "name": "サドマミホリック",
+    "bpm": 200,
+    "chain": 3088,
+    "composer": "ビートまりお（COOL&CREATE）",
+    "notes_designer": "",
+    "level": "両5",
+    "url": "https://sdvx.in/chunithm/_/viewer.php?id=318&diff=we",
+    "genre": "WORLD'S END",
+    "diff": "WE",
+    "youtube_id": "SfJrxHbA0sI",
+    "youtube_ids": [
+      "vzLsxd9chec",
+      "SfJrxHbA0sI"
+    ],
+    "title_search_hira": "さどまみほりっく",
+    "artist_search_hira": "びーとまりお くーるあんどくりえいと",
+    "title_search_abc": "sadomamiholic",
+    "artist_search_abc": "beatmario cool&create",
+    "source_deleted": false,
+    "logo": "ch11",
+    "source_level": "両5"
+  },
+  {
     "id": "01001",
     "chart_code": "mst",
     "name": "天体観測",
@@ -58149,17 +58224,17 @@
     "artist_search_abc": "",
     "source_deleted": false,
     "logo": "",
-    "source_level": "{'bsc': '_1', 'adv': '_4', 'exp': '9', 'mst': '13', 'ult': '_15+'}"
+    "source_level": "{'bsc': '_1', 'adv': '_4', 'exp': '9', 'mst': '13', 'ult': '15+'}"
   },
   {
     "id": "11077",
     "chart_code": "ult",
     "name": "星界のプレアデス",
     "bpm": 164,
-    "chain": null,
+    "chain": 2500,
     "composer": "Snail's House",
-    "notes_designer": "",
-    "level": "_15+",
+    "notes_designer": "譜面ボーイズからの挑戦状",
+    "level": "15+",
     "url": "https://sdvx.in/chunithm/_/viewer.php?id=11077&diff=ult",
     "genre": "ORIGINAL",
     "diff": "ULT",
@@ -58171,7 +58246,7 @@
     "artist_search_abc": "",
     "source_deleted": false,
     "logo": "",
-    "source_level": "{'bsc': '_1', 'adv': '_4', 'exp': '9', 'mst': '13', 'ult': '_15+'}"
+    "source_level": "{'bsc': '_1', 'adv': '_4', 'exp': '9', 'mst': '13', 'ult': '15+'}"
   },
   {
     "id": "11078",
