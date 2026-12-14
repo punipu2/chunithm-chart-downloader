@@ -14,9 +14,36 @@
     input[type="checkbox"] { padding: 0.4em; border: 1px solid #ccc; border-radius: 5px; }
     button { padding: 0.6em; font-size: 1em; border: 1px solid #ccc; border-radius: 5px; background-color: #3d3d3d; color: white; cursor: pointer; margin-top: 0.5em; }
     button.save { margin-right: 0.5em; }
-    .input-row { display: flex; align-items: stretch; }
-    .input-row input[type="text"] { flex: 1; border-radius: 5px 0 0 5px; height: 42px; box-sizing: border-box; }
-    .copy-btn { margin-top: 0; width: 42px; height: 42px; border-radius: 0 5px 5px 0; border: 1px solid #ccc; border-left: none; background-color: #3d3d3d; color: white; cursor: pointer; font-size: 1.1em; display: flex; align-items: center; justify-content: center; padding: 0; box-sizing: border-box; }
+    .input-row { display: flex; align-items: stretch; width: 100%; }
+    .input-row input[type="text"] {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: auto;
+      border-radius: 5px 0 0 5px;
+      height: 42px;
+      box-sizing: border-box;
+    }
+    .input-action-btn {
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      margin: 0;
+      padding: 0;
+      border: 1px solid #ccc;
+      border-left: none;
+      border-radius: 0;
+      background-color: #3d3d3d;
+      color: white;
+      cursor: pointer;
+      font-size: 1.1em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+    .input-row .input-action-btn:last-child { border-radius: 0 5px 5px 0; }
+    .reset-btn { font-size: 1.5em; }
+    .open-url-btn { font-size: 1.25em; }
     .version { font-size: 0.5em; margin-left: 0.3em; }
     .container { background: white; padding: 1.5em; border-radius: 12px; box-shadow: 0 0 15px rgba(0,0,0,0.1); max-width: 500px; margin: auto; }
     .section { margin-bottom: 1.5em; }
@@ -29,25 +56,40 @@
     .diff-label { min-width: 2.5em; margin-right: 0.5em; font-weight: bold; color: white; padding: 0.2em 0.5em; border-radius: 4px; text-align: center; }
     .level-label { min-width: 1.8em; margin-right: 0.5em; font-weight: bold; text-align: left; color: #333; }
     .song-title { flex-grow: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .direct-link-btn { flex: 0 0 30px; width: 30px; height: 30px; margin: 0 0 0 0.5em; padding: 0; border: 1px solid #ccc; border-radius: 4px; background-color: #757575; color: white; cursor: pointer; font-size: 0.95em; line-height: 1; display: flex; align-items: center; justify-content: center; box-sizing: border-box; box-shadow: 0 1px 1px rgba(0,0,0,0.04); }
+    .direct-link-btn { flex: 0 0 34px; width: 34px; height: 30px; margin: 0 0 0 0.5em; padding: 0; border: 1px solid #ccc; border-radius: 4px; background-color: #757575; color: white; cursor: pointer; font-size: 0.95em; line-height: 1; display: flex; align-items: center; justify-content: center; box-sizing: border-box; box-shadow: 0 1px 1px rgba(0,0,0,0.04); }
     .direct-link-btn:active { background-color: #666666; }
+    .direct-link-btn.status-official { background: #477b50; border-color: #3c6c44; color: white; }
+    .direct-link-btn.status-generated { background: #f6e6b5; border-color: #d9b65d; color: #765300; font-size: 0.76em; font-weight: bold; }
+    .direct-link-btn.status-none { background: #dedede; border-color: #d0d0d0; color: #888; cursor: not-allowed; box-shadow: none; }
+    .direct-link-btn.status-unknown { background: #757575; border-color: #ccc; color: white; }
+    .direct-link-btn:disabled { opacity: 1; }
     .youtube-btn { flex: 0 0 30px; width: 30px; height: 30px; margin: 0 0 0 0.35em; padding: 0; border: 1px solid #aaa; border-radius: 4px; background-color: #777; color: white; cursor: pointer; font-size: 0.9em; line-height: 1; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
     .youtube-btn.has-youtube { background-color: #e62117; border-color: #c91c13; }
     .youtube-btn:disabled { cursor: not-allowed; opacity: 0.45; }
     .favorite-btn { flex: 0 0 27px; width: 27px; height: 30px; margin: 0 0.3em 0 0; padding: 0; border: none; border-radius: 4px; background: transparent; color: #777; cursor: pointer; font-size: 1.35em; line-height: 1; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
     .favorite-btn.is-favorite { color: #d49b00; }
+    .image-status-legend { display: flex; flex-wrap: wrap; gap: 0.35em 0.8em; margin-top: 0.55em; color: #666; font-size: 0.78em; }
+    .image-status-legend span { white-space: nowrap; }
+    .image-status-legend .legend-official { color: #477b50; font-weight: bold; }
+    .image-status-legend .legend-generated { color: #9a6b00; font-weight: bold; }
+    .image-status-legend .legend-none { color: #888; font-weight: bold; }
     /* ホバー効果はマウスなど、ホバー可能なポインターが主入力の環境だけに適用する。 */
     @media (hover: hover) and (pointer: fine) {
       button:hover { background-color: #555555; }
-      .copy-btn:hover { background-color: #555555; }
+      .input-action-btn:hover { background-color: #555555; }
       ul#suggestions li:hover { background: #ddd; }
       .suggestion-item:hover { background: #ddd; }
       .direct-link-btn:hover { background-color: #555555; }
+      .direct-link-btn.status-official:hover { background: #386b42; }
+      .direct-link-btn.status-generated:hover { background: #f0d98e; }
+      .direct-link-btn.status-none:hover { background: #dedede; }
       .youtube-btn.has-youtube:hover { background-color: #c91c13; }
       .favorite-btn:hover { background: #f4f0df; color: #a87900; }
       .favorite-btn.is-favorite:hover { background: #fff2c2; }
     }
     .favorite-btn:focus-visible { outline: 2px solid #d49b00; outline-offset: 1px; }
+    .direct-link-btn:focus-visible { outline: 2px solid #4d90d8; outline-offset: 1px; }
+    .input-action-btn:focus-visible { outline: 2px solid #4d90d8; outline-offset: 1px; }
     #favoritesContainer .note { padding: 0.4em 0; }
     /* 過去の追加履歴：日付は標準の三角マーカーを使い、譜面数だけ右揃え */
     .archive-date-summary { padding: 0.12em 0.2em 0.12em 0; line-height: 1.35; }
@@ -65,24 +107,27 @@
       .inline-label { font-size: 0.8em; }
       input[type="text"], input[type="checkbox"] { font-size: 0.8em; }
       button { font-size: 0.9em; }
+      .input-action-btn { flex-basis: 36px; width: 36px; }
       .suggestion-item { padding: 0.35em; margin-bottom: 0.25em; }
       .favorite-btn { flex-basis: 23px; width: 23px; height: 27px; margin-right: 0.15em; font-size: 1.2em; }
       .diff-label { min-width: 2.5em; margin-right: 0.3em; padding: 0.15em 0.3em; font-size: 0.7em; }
       .level-label { min-width: 1.6em; margin-right: 0.3em; font-size: 0.75em; }
-      .direct-link-btn, .youtube-btn { flex-basis: 27px; width: 27px; height: 28px; margin-left: 0.2em; }
+      .direct-link-btn { flex-basis: 31px; width: 31px; height: 28px; margin-left: 0.2em; }
+      .youtube-btn { flex-basis: 27px; width: 27px; height: 28px; margin-left: 0.2em; }
       .song-title { font-size: 0.85em; }
+      .image-status-legend { font-size: 0.72em; gap: 0.25em 0.55em; }
     }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
   <div class="container">
-    <h1>CHUNITHM 譜面検索ツール <span class="version">v2.1.10</span></h1>
+    <h1>CHUNITHM 譜面検索ツール <span class="version">v2.3.0</span></h1>
 
     <div class="section">
       <div class="note">
         譜面画像は
-        <a href="https://sdvx.in/chunithm.php" target="_blank">CHUNITHM譜面保管所</a>
+        <a href="https://sdvx.in/chunithm.php" target="_blank" rel="noopener noreferrer">CHUNITHM譜面保管所</a>
         から取得しています。
       </div>
     </div>
@@ -98,7 +143,8 @@
       <label>曲名検索:</label>
       <div class="input-row">
         <input type="text" id="search" placeholder="入力すると候補が表示されます...">
-        <button type="button" class="copy-btn" onclick="copyText('search', this)">📋</button>
+        <button type="button" class="input-action-btn" onclick="copyText('search', this)" title="検索文字列をコピー" aria-label="検索文字列をコピー">📋</button>
+        <button type="button" class="input-action-btn reset-btn" onclick="resetInputs()" title="入力リセット" aria-label="入力リセット">×</button>
       </div>
       <ul id="suggestions" style="display: none;"></ul>
     </div>
@@ -107,44 +153,43 @@
       <label>譜面URLを直接入力する場合:</label>
       <div class="input-row">
         <input type="text" id="url" placeholder="https://sdvx.in/chunithm/_/viewer.php?id=11066&amp;diff=mst">
-        <button type="button" class="copy-btn" onclick="copyText('url', this)">📋</button>
+        <button type="button" class="input-action-btn" onclick="copyText('url', this)" title="URLをコピー" aria-label="URLをコピー">📋</button>
+        <button type="button" class="input-action-btn open-url-btn" onclick="openEnteredUrl()" title="入力したURLを開く" aria-label="入力したURLを開く">↗</button>
       </div>
     </div>
 
     <div class="section">
       <details id="recentSongs" style="margin: 1em 0;">
-        <summary style="cursor:pointer; font-weight:bold;">
-          最近追加された譜面
-        </summary>
+        <summary style="cursor:pointer; font-weight:bold;">最近追加された譜面</summary>
         <div id="recentContainer"></div>
       </details>
       <details id="recentArchiveSongs" style="margin: 1em 0;">
-        <summary style="cursor:pointer;">
-          過去に追加された譜面
-        </summary>
+        <summary style="cursor:pointer;">過去に追加された譜面</summary>
         <div id="recentArchiveContainer"></div>
       </details>
-
       <details id="favoritesPanel" style="margin: 1em 0;">
         <summary id="favoritesSummary" style="cursor:pointer; font-weight:bold;">お気に入り（0）</summary>
         <div id="favoritesContainer"></div>
       </details>
-
-      <button class="save" onclick="fetchAndSaveChart()">↗ 譜面を開く</button>
-      <button id="resetBtn">入力リセット</button>
+      <div class="image-status-legend" aria-label="譜面画像ボタンの種類">
+        <span class="legend-official">↗ 譜面保管所画像</span>
+        <span class="legend-generated">仮 自動生成画像</span>
+        <span class="legend-none">— 画像なし</span>
+      </div>
     </div>
 
-    <div class="note">譜面データ更新日：2026/12/14
-    </div>
-
+    <div class="note">譜面データ更新日：2026/12/14</div>
     <div id="preview"></div>
   </div>
 
   <script>
     const songList = [];
     const FAVORITES_STORAGE_KEY = 'chunithmFavoritesV1';
-    // key: chartIdentity(item), value: 保存用の譜面情報スナップショット
     const favorites = new Map();
+    let chartImageStatus = {};
+    let chartImageStatusLoaded = false;
+    let chartImageStatusAvailable = false;
+    let chartImageStatusLoadInProgress = false;
 
     // 静的JSONが差し替えられた後も古いHTTPキャッシュを使わない。
     async function fetchFreshJson(path) {
@@ -158,12 +203,20 @@
       try {
         const data = await fetchFreshJson('./prev_chunithm_songs.json');
         if (!Array.isArray(data)) throw new Error('譜面データが配列ではありません');
-        // 検索キーとハイライト情報をロード時に一度だけ計算し、入力中の重い正規化を避ける。
-        for (const song of data) {
+
+        const validSongs = data.filter(isUsableSongRecord);
+        const rejectedCount = data.length - validSongs.length;
+
+        for (const song of validSongs) {
           song._searchKeys = buildSearchKeys(song);
           song._nameSearchInfo = normalizeSearchWithMap(String(song.name || ''));
         }
-        songList.push(...data);
+        songList.push(...validSongs);
+
+        if (rejectedCount > 0) {
+          console.warn(`${rejectedCount}件の不完全な譜面データを除外しました。`);
+        }
+
         renderFavorites();
         document.getElementById('search').dispatchEvent(new Event('input'));
       } catch (err) {
@@ -172,47 +225,41 @@
       }
     }
 
-    // 検索用の正規化:
-    // ・英字のアクセント等を除去
-    // ・一部の「文字の代わりに使われている記号」を英字へ変換
-    // ・ギリシャ文字はローマ字相当へ変換
+    async function loadChartImageStatus() {
+      if (chartImageStatusLoadInProgress) return;
+      chartImageStatusLoadInProgress = true;
+      try {
+        const data = await fetchFreshJson('./chart_image_status.json');
+        if (!data || typeof data !== 'object' || !data.charts || typeof data.charts !== 'object') {
+          throw new Error('chart_image_status.jsonの形式が正しくありません');
+        }
+        chartImageStatus = data.charts;
+        chartImageStatusAvailable = true;
+      } catch (err) {
+        // 初回導入前など、状態JSONがない場合は旧公式画像パスでの表示を試せるようにする。
+        chartImageStatus = {};
+        chartImageStatusAvailable = false;
+        console.warn('画像状態JSONを読み込めません。旧公式画像パスを使用します:', err);
+      } finally {
+        chartImageStatusLoaded = true;
+        chartImageStatusLoadInProgress = false;
+        refreshChartImageButtons();
+      }
+    }
+
     const SEARCH_SYMBOL_MAP = {
-      '✪': 'O',
-      '∅': 'O',
-      '@': 'A',
-      '＠': 'A',
-      'Я': 'R',
-      'я': 'r',
-      'Ø': 'O',
-      'ø': 'o',
-      'Ł': 'L',
-      'ł': 'l',
-      'Đ': 'D',
-      'đ': 'd',
-      'Ð': 'D',
-      'ð': 'd',
-      'Þ': 'TH',
-      'þ': 'th',
-      'Æ': 'AE',
-      'æ': 'ae',
-      'Œ': 'OE',
-      'œ': 'oe',
-      'ß': 'ss',
-      'ı': 'i'
+      '✪': 'O', '∅': 'O', '@': 'A', '＠': 'A', 'Я': 'R', 'я': 'r', 'Ø': 'O', 'ø': 'o',
+      'Ł': 'L', 'ł': 'l', 'Đ': 'D', 'đ': 'd', 'Ð': 'D', 'ð': 'd', 'Þ': 'TH', 'þ': 'th',
+      'Æ': 'AE', 'æ': 'ae', 'Œ': 'OE', 'œ': 'oe', 'ß': 'ss', 'ı': 'i'
     };
 
     const GREEK_MAP = {
-      'Α':'A','Β':'B','Γ':'G','Δ':'D','Ε':'E','Ζ':'Z','Η':'I','Θ':'TH',
-      'Ι':'I','Κ':'K','Λ':'A','Μ':'M','Ν':'N','Ξ':'X','Ο':'O','Π':'P',
-      'Ρ':'R','Σ':'S','Τ':'T','Υ':'Y','Φ':'F','Χ':'CH','Ψ':'PS','Ω':'O',
+      'Α':'A','Β':'B','Γ':'G','Δ':'D','Ε':'E','Ζ':'Z','Η':'I','Θ':'TH','Ι':'I','Κ':'K','Λ':'A','Μ':'M','Ν':'N','Ξ':'X','Ο':'O','Π':'P','Ρ':'R','Σ':'S','Τ':'T','Υ':'Y','Φ':'F','Χ':'CH','Ψ':'PS','Ω':'O',
       'Ά':'A','Έ':'E','Ή':'I','Ί':'I','Ό':'O','Ύ':'Y','Ώ':'O',
-      'α':'a','β':'b','γ':'g','δ':'d','ε':'e','ζ':'z','η':'i','θ':'th',
-      'ι':'i','κ':'k','λ':'a','μ':'m','ν':'n','ξ':'x','ο':'o','π':'p',
-      'ρ':'r','σ':'s','ς':'s','τ':'t','υ':'y','φ':'f','χ':'ch','ψ':'ps','ω':'o',
+      'α':'a','β':'b','γ':'g','δ':'d','ε':'e','ζ':'z','η':'i','θ':'th','ι':'i','κ':'k','λ':'a','μ':'m','ν':'n','ξ':'x','ο':'o','π':'p','ρ':'r','σ':'s','ς':'s','τ':'t','υ':'y','φ':'f','χ':'ch','ψ':'ps','ω':'o',
       'ά':'a','έ':'e','ή':'i','ί':'i','ό':'o','ύ':'y','ώ':'o'
     };
 
-    // 特別措置
     const SEARCH_ALIASES = {
       'Ωκεανος': ['Okeanos', 'オーケアノス'],
       'χρόνος': ['Chronos', 'クロノス']
@@ -221,87 +268,50 @@
     function isJapaneseBaseChar(ch) {
       if (!ch) return false;
       const cp = ch.codePointAt(0);
-      return (
-        (cp >= 0x3040 && cp <= 0x309F) || // ひらがな
-        (cp >= 0x30A0 && cp <= 0x30FF)    // カタカナ
-      );
+      return (cp >= 0x3040 && cp <= 0x309F) || (cp >= 0x30A0 && cp <= 0x30FF);
     }
 
     function normalizeSearchWithMap(text) {
       const chars = [];
       const map = [];
-
-      for (let i = 0; i < text.length; ) {
+      for (let i = 0; i < text.length;) {
         const codePoint = text.codePointAt(i);
         const originalChar = String.fromCodePoint(codePoint);
         const originalIndex = i;
         i += originalChar.length;
-
-        let mapped = SEARCH_SYMBOL_MAP[originalChar]
-          ?? GREEK_MAP[originalChar]
-          ?? originalChar;
-
+        let mapped = SEARCH_SYMBOL_MAP[originalChar] ?? GREEK_MAP[originalChar] ?? originalChar;
         mapped = mapped.normalize('NFKC');
-
         for (const decomposedChar of mapped.normalize('NFD')) {
           if (/^\p{M}$/u.test(decomposedChar)) {
-            // 日本語の濁点・半濁点は維持
             const previous = chars.length ? chars[chars.length - 1] : '';
-            if (isJapaneseBaseChar(previous)) {
-              chars.push(decomposedChar);
-              map.push(originalIndex);
-            }
+            if (isJapaneseBaseChar(previous)) { chars.push(decomposedChar); map.push(originalIndex); }
             continue;
           }
-
-          // Unicodeの「文字」または「数字」は残し、それ以外は検索上無視
           if (/^[\p{L}\p{N}]$/u.test(decomposedChar)) {
             chars.push(decomposedChar.toLowerCase());
             map.push(originalIndex);
           }
         }
       }
-
       return { chars, map };
     }
 
-    function normalizeSearchText(text) {
-      return normalizeSearchWithMap(text).chars.join('');
-    }
+    function normalizeSearchText(text) { return normalizeSearchWithMap(text).chars.join(''); }
 
     function buildSearchKeys(song) {
-      // 曲名そのものと、読み仮名・英字表記などの検索補助キーを分けてキャッシュする。
-      // artist_search_hira / artist_search_abc / composer は意図的に検索対象外。
       song._directSearchName = normalizeSearchText(String(song.name || ''));
-      const alternateValues = [
-        song.title_search_hira,
-        song.title_search_abc,
-        ...(SEARCH_ALIASES[song.name] || [])
-      ];
-      song._alternateSearchKeys = [...new Set(
-        alternateValues
-          .filter(value => typeof value === 'string' && value.trim())
-          .map(normalizeSearchText)
-          .filter(Boolean)
-      )];
+      const alternateValues = [song.title_search_hira, song.title_search_abc, ...(SEARCH_ALIASES[song.name] || [])];
+      song._alternateSearchKeys = [...new Set(alternateValues.filter(value => typeof value === 'string' && value.trim()).map(normalizeSearchText).filter(Boolean))];
       return [...new Set([song._directSearchName, ...song._alternateSearchKeys].filter(Boolean))];
     }
 
     function getSearchKeys(song) {
-      // 読み込み時に作ったキャッシュを返す。入力のたびに2400曲分の正規化をしない。
       return Array.isArray(song?._searchKeys) ? song._searchKeys : buildSearchKeys(song);
     }
 
     function getSongSearchRank(song, input, inputLength) {
-      // 優先順位: 曲名完全一致 > 曲名先頭一致 > 曲名途中一致 > 別表記先頭一致 > 別表記途中一致。
-      // 1文字検索は先頭一致だけに限定し、部分一致の大量ヒットを防ぐ。
-      const direct = typeof song._directSearchName === 'string'
-        ? song._directSearchName
-        : normalizeSearchText(String(song.name || ''));
-      const alternate = Array.isArray(song._alternateSearchKeys)
-        ? song._alternateSearchKeys
-        : getSearchKeys(song).filter(key => key !== direct);
-
+      const direct = typeof song._directSearchName === 'string' ? song._directSearchName : normalizeSearchText(String(song.name || ''));
+      const alternate = Array.isArray(song._alternateSearchKeys) ? song._alternateSearchKeys : getSearchKeys(song).filter(key => key !== direct);
       if (direct === input) return 0;
       if (direct.startsWith(input)) return 1;
       if (inputLength > 1 && direct.includes(input)) return 2;
@@ -313,6 +323,40 @@
     function normalizeChartId(id) {
       const value = String(id ?? '').trim();
       return /^\d+$/.test(value) ? (value.replace(/^0+/, '') || '0') : value;
+    }
+
+    function hasMeaningfulChartValue(value) {
+      if (value === null || value === undefined) return false;
+      const text = String(value).trim();
+      if (!text) return false;
+      return !['_', '-', '—', '?', 'null', 'undefined'].includes(text.toLowerCase());
+    }
+
+    // 曲名が譜面IDそのものになっており、レベル・曲情報も空の不完全レコードを除外する。
+    // BPMやCHAINが欠けているだけの通常譜面は除外しない。
+    function isUsableSongRecord(song) {
+      if (!song || typeof song !== 'object') return false;
+
+      const name = String(song.name ?? '').trim();
+      const id = String(song.id ?? '').trim();
+      if (!name) return false;
+
+      const nameLooksLikeId = /^\d+$/.test(name) &&
+        (!id || normalizeChartId(name) === normalizeChartId(id));
+
+      if (nameLooksLikeId) {
+        const metadataFields = [
+          'bpm', 'chain', 'composer', 'notes_designer', 'genre',
+          'title_search_hira', 'artist_search_hira',
+          'title_search_abc', 'artist_search_abc', 'logo'
+        ];
+        const hasMetadata = metadataFields.some(key => hasMeaningfulChartValue(song[key]));
+        const hasLevel = hasMeaningfulChartValue(song.level);
+
+        if (!hasMetadata && !hasLevel) return false;
+      }
+
+      return true;
     }
 
     function normalizeChartCode(code) {
@@ -327,7 +371,6 @@
       let id = String(item?.id ?? '').trim();
       let code = normalizeChartCode(item?.chart_code) || normalizeChartCode(item?.diff);
       const rawUrl = String(item?.url ?? '').trim();
-
       if (rawUrl) {
         try {
           const parsed = new URL(rawUrl, window.location.href);
@@ -336,20 +379,13 @@
             code = normalizeChartCode(parsed.searchParams.get('diff')) || code;
           } else {
             const match = parsed.pathname.match(/\/(\d+)(mst|ult|end\d?)\.htm$/i);
-            if (match) {
-              id = match[1];
-              code = normalizeChartCode(match[2]) || code;
-            }
+            if (match) { id = match[1]; code = normalizeChartCode(match[2]) || code; }
           }
         } catch (_) {
           const match = rawUrl.match(/(\d+)(mst|ult|end\d?)\.htm(?:$|[?#])/i);
-          if (match) {
-            id = match[1];
-            code = normalizeChartCode(match[2]) || code;
-          }
+          if (match) { id = match[1]; code = normalizeChartCode(match[2]) || code; }
         }
       }
-
       const canonicalId = normalizeChartId(id);
       return canonicalId && code ? `${canonicalId}:${code}` : '';
     }
@@ -364,21 +400,71 @@
       return null;
     }
 
+    function chartIdForItem(item) {
+      const matched = resolveSongForItem(item) || item || {};
+      const parsed = parseChartUrlForImage(String(matched.url || item?.url || ''));
+      const id = String(matched.id || parsed?.id || '').trim();
+      const code = normalizeChartCode(matched.chart_code) || normalizeChartCode(matched.diff) || parsed?.code || '';
+      return id && code ? `${id}${code}` : '';
+    }
+
+    function getChartImageInfo(chartId) {
+      return chartImageStatus && typeof chartImageStatus === 'object' ? chartImageStatus[chartId] || null : null;
+    }
+
+    function applyChartImageButtonStatus(button, chartId) {
+      button.dataset.chartId = chartId || '';
+      button.classList.remove('status-official', 'status-generated', 'status-none', 'status-unknown');
+      if (!chartImageStatusLoaded) {
+        button.textContent = '…'; button.disabled = true; button.classList.add('status-none');
+        button.title = '画像情報を確認中'; button.setAttribute('aria-label', '画像情報を確認中');
+        return;
+      }
+      if (!chartImageStatusAvailable) {
+        button.textContent = '↗'; button.disabled = !chartId; button.classList.add('status-unknown');
+        button.title = '画像状態JSON未取得。クリックして公式画像を確認';
+        button.setAttribute('aria-label', '画像状態未取得。公式画像を確認');
+        return;
+      }
+      const info = getChartImageInfo(chartId);
+      if (info?.status === 'official') {
+        button.textContent = '↗'; button.disabled = false; button.classList.add('status-official');
+        button.title = '譜面保管所の譜面画像を開く'; button.setAttribute('aria-label', '譜面保管所の譜面画像を開く');
+      } else if (info?.status === 'generated') {
+        button.textContent = '仮'; button.disabled = false; button.classList.add('status-generated');
+        button.title = '自動生成した仮譜面画像を開く'; button.setAttribute('aria-label', '自動生成した仮譜面画像を開く');
+      } else {
+        button.textContent = '—'; button.disabled = true; button.classList.add('status-none');
+        button.title = '譜面画像なし'; button.setAttribute('aria-label', '譜面画像なし');
+      }
+    }
+
+    function setupChartImageButton(button, item) {
+      const chartId = chartIdForItem(item);
+      applyChartImageButtonStatus(button, chartId);
+      button.addEventListener('click', event => {
+        event.stopPropagation();
+        if (!button.disabled) { setSongFields(item); fetchAndSaveChart(item); }
+      });
+    }
+
+    function refreshChartImageButtons() {
+      document.querySelectorAll('.direct-link-btn').forEach(button => {
+        applyChartImageButtonStatus(button, button.dataset.chartId || '');
+      });
+    }
+
     function resolveYoutubeId(item) {
-      // 複数リンクがある場合は2本目（速度9.0想定）を優先する。
       const ids = Array.isArray(item?.youtube_ids)
-        ? item.youtube_ids.map(value => String(value ?? '').trim()).filter(value => /^[A-Za-z0-9_-]{11}$/.test(value))
-        : [];
+        ? item.youtube_ids.map(value => String(value ?? '').trim()).filter(value => /^[A-Za-z0-9_-]{11}$/.test(value)) : [];
       if (ids.length >= 2) return ids[1];
       if (ids.length === 1) return ids[0];
       const primary = String(item?.youtube_id ?? '').trim();
       if (/^[A-Za-z0-9_-]{11}$/.test(primary)) return primary;
-
       const matched = resolveSongForItem(item);
       if (matched && matched !== item) {
         const matchedIds = Array.isArray(matched.youtube_ids)
-          ? matched.youtube_ids.map(value => String(value ?? '').trim()).filter(value => /^[A-Za-z0-9_-]{11}$/.test(value))
-          : [];
+          ? matched.youtube_ids.map(value => String(value ?? '').trim()).filter(value => /^[A-Za-z0-9_-]{11}$/.test(value)) : [];
         if (matchedIds.length >= 2) return matchedIds[1];
         if (matchedIds.length === 1) return matchedIds[0];
         const id = String(matched.youtube_id ?? '').trim();
@@ -390,35 +476,25 @@
     function setupYoutubeButton(button, item) {
       const youtubeId = resolveYoutubeId(item);
       if (youtubeId) {
-        button.disabled = false;
-        button.classList.add('has-youtube');
-        button.title = 'YouTubeで動画を見る';
-        button.setAttribute('aria-label', 'YouTubeで動画を見る');
+        button.disabled = false; button.classList.add('has-youtube');
+        button.title = 'YouTubeで動画を見る'; button.setAttribute('aria-label', 'YouTubeで動画を見る');
       } else {
-        button.disabled = true;
-        button.classList.remove('has-youtube');
-        button.title = 'YouTube動画リンクなし';
-        button.setAttribute('aria-label', 'YouTube動画リンクなし');
+        button.disabled = true; button.classList.remove('has-youtube');
+        button.title = 'YouTube動画リンクなし'; button.setAttribute('aria-label', 'YouTube動画リンクなし');
       }
       button.addEventListener('click', event => {
         event.stopPropagation();
         const id = resolveYoutubeId(item);
-        if (!id) return;
-        window.open(`https://www.youtube.com/watch?v=${encodeURIComponent(id)}`, '_blank', 'noopener,noreferrer');
+        if (id) window.open(`https://www.youtube.com/watch?v=${encodeURIComponent(id)}`, '_blank', 'noopener,noreferrer');
       });
     }
 
     function findPrimaryMatch(song, normalizedInput) {
       const info = normalizeSearchWithMap(song.name);
       const inputChars = Array.from(normalizedInput);
-
       if (inputChars.length === 0) return -1;
-
-      outer:
-      for (let i = 0; i <= info.chars.length - inputChars.length; i++) {
-        for (let j = 0; j < inputChars.length; j++) {
-          if (info.chars[i + j] !== inputChars[j]) continue outer;
-        }
+      outer: for (let i = 0; i <= info.chars.length - inputChars.length; i++) {
+        for (let j = 0; j < inputChars.length; j++) if (info.chars[i + j] !== inputChars[j]) continue outer;
         return i;
       }
       return -1;
@@ -427,45 +503,32 @@
     function highlightNormalizedMatch(originalName, normalizedInput, cachedInfo = null) {
       const info = cachedInfo || normalizeSearchWithMap(originalName);
       const inputChars = Array.from(normalizedInput);
-
       if (inputChars.length === 0) return originalName;
-
       let matchIndex = -1;
-      outer:
-      for (let i = 0; i <= info.chars.length - inputChars.length; i++) {
-        for (let j = 0; j < inputChars.length; j++) {
-          if (info.chars[i + j] !== inputChars[j]) continue outer;
-        }
-        matchIndex = i;
-        break;
+      outer: for (let i = 0; i <= info.chars.length - inputChars.length; i++) {
+        for (let j = 0; j < inputChars.length; j++) if (info.chars[i + j] !== inputChars[j]) continue outer;
+        matchIndex = i; break;
       }
-
       if (matchIndex === -1) return originalName;
-
       const matchStart = info.map[matchIndex];
       const matchEnd = info.map[matchIndex + inputChars.length - 1];
-
       if (matchStart == null || matchEnd == null) return originalName;
-
-      return (
-        originalName.slice(0, matchStart) +
-        '<strong>' +
-        originalName.slice(matchStart, matchEnd + 1) +
-        '</strong>' +
-        originalName.slice(matchEnd + 1)
-      );
+      return originalName.slice(0, matchStart) + '<strong>' + originalName.slice(matchStart, matchEnd + 1) + '</strong>' + originalName.slice(matchEnd + 1);
     }
 
     function favoriteSnapshot(item) {
       return {
-        id: String(item?.id ?? ''),
-        chart_code: String(item?.chart_code ?? normalizeChartCode(item?.diff)),
-        name: String(item?.name ?? ''),
-        diff: String(item?.diff ?? ''),
-        level: String(item?.level ?? ''),
-        url: String(item?.url ?? ''),
-        youtube_id: String(item?.youtube_id ?? ''),
-        youtube_ids: Array.isArray(item?.youtube_ids) ? item.youtube_ids.slice() : []
+        id: String(item?.id ?? ''), chart_code: String(item?.chart_code ?? normalizeChartCode(item?.diff)),
+        name: String(item?.name ?? ''), diff: String(item?.diff ?? ''), level: String(item?.level ?? ''),
+        url: String(item?.url ?? ''), youtube_id: String(item?.youtube_id ?? ''),
+        youtube_ids: Array.isArray(item?.youtube_ids) ? item.youtube_ids.slice() : [],
+        // 数字だけの曲名を判定するときに必要な情報も保存する。
+        bpm: item?.bpm ?? null, chain: item?.chain ?? null,
+        composer: String(item?.composer ?? ''), notes_designer: String(item?.notes_designer ?? ''),
+        genre: String(item?.genre ?? ''), title_search_hira: String(item?.title_search_hira ?? ''),
+        artist_search_hira: String(item?.artist_search_hira ?? ''),
+        title_search_abc: String(item?.title_search_abc ?? ''),
+        artist_search_abc: String(item?.artist_search_abc ?? ''), logo: String(item?.logo ?? '')
       };
     }
 
@@ -474,19 +537,14 @@
         const raw = localStorage.getItem(FAVORITES_STORAGE_KEY);
         if (raw) {
           const saved = JSON.parse(raw);
-          if (Array.isArray(saved)) {
-            for (const entry of saved) {
-              // 保存形式は { key, item }。不正な項目はスキップする。
-              if (!entry || typeof entry !== 'object' || !entry.item || typeof entry.item !== 'object') continue;
-              const item = favoriteSnapshot(entry.item);
-              const key = String(entry.key || chartIdentity(item));
-              if (key && item.name && item.url) favorites.set(key, item);
-            }
+          if (Array.isArray(saved)) for (const entry of saved) {
+            if (!entry || typeof entry !== 'object' || !entry.item || typeof entry.item !== 'object') continue;
+            const item = favoriteSnapshot(entry.item);
+            const key = String(entry.key || chartIdentity(item));
+            if (key && item.name && item.url && isUsableSongRecord(item)) favorites.set(key, item);
           }
         }
-      } catch (err) {
-        console.warn('お気に入りを読み込めませんでした:', err);
-      }
+      } catch (err) { console.warn('お気に入りを読み込めませんでした:', err); }
       renderFavorites();
     }
 
@@ -495,10 +553,7 @@
         const saved = Array.from(favorites.entries()).map(([key, item]) => ({ key, item }));
         localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(saved));
         return true;
-      } catch (err) {
-        console.warn('お気に入りを保存できませんでした:', err);
-        return false;
-      }
+      } catch (err) { console.warn('お気に入りを保存できませんでした:', err); return false; }
     }
 
     function updateFavoriteButton(button, key) {
@@ -518,30 +573,19 @@
       button.addEventListener('click', event => {
         event.stopPropagation();
         if (!key) return;
-        if (favorites.has(key)) {
-          favorites.delete(key);
-        } else {
-          favorites.set(key, favoriteSnapshot(item));
-        }
+        if (favorites.has(key)) favorites.delete(key); else favorites.set(key, favoriteSnapshot(item));
         const saved = saveFavorites();
         refreshFavoriteButtons();
         renderFavorites();
         if (!saved) {
           const container = document.getElementById('favoritesContainer');
-          if (container) {
-            const warning = document.createElement('div');
-            warning.className = 'note';
-            warning.textContent = 'この環境ではお気に入りを保存できませんでした。';
-            container.prepend(warning);
-          }
+          if (container) { const warning = document.createElement('div'); warning.className = 'note'; warning.textContent = 'この環境ではお気に入りを保存できませんでした。'; container.prepend(warning); }
         }
       });
     }
 
     function refreshFavoriteButtons() {
-      document.querySelectorAll('.favorite-btn').forEach(button => {
-        updateFavoriteButton(button, button.dataset.favoriteKey || '');
-      });
+      document.querySelectorAll('.favorite-btn').forEach(button => updateFavoriteButton(button, button.dataset.favoriteKey || ''));
     }
 
     function renderFavorites() {
@@ -551,28 +595,18 @@
       summary.textContent = `お気に入り（${favorites.size}）`;
       container.innerHTML = '';
       if (favorites.size === 0) {
-        const empty = document.createElement('div');
-        empty.className = 'note';
-        empty.textContent = '☆を押すと、ここに譜面を登録できます。';
-        container.appendChild(empty);
-        return;
+        const empty = document.createElement('div'); empty.className = 'note'; empty.textContent = '☆を押すと、ここに譜面を登録できます。'; container.appendChild(empty); return;
       }
-
-      const items = Array.from(favorites.entries()).map(([key, snapshot]) => {
-        return songList.find(song => chartIdentity(song) === key) || snapshot;
-      });
+      const items = Array.from(favorites.entries()).map(([key, snapshot]) => songList.find(song => chartIdentity(song) === key) || snapshot);
       container.appendChild(createSongList(items));
     }
 
     function loadPrefs() {
       ['MAS','ULT','WE'].forEach(diff => {
-        const cb = document.getElementById('filter'+diff);
-        const stored = localStorage.getItem('filter'+diff);
+        const cb = document.getElementById('filter' + diff);
+        const stored = localStorage.getItem('filter' + diff);
         cb.checked = stored === null ? true : stored === 'true';
-        cb.addEventListener('change', () => {
-          localStorage.setItem('filter'+diff, cb.checked);
-          document.getElementById('search').dispatchEvent(new Event('input')); // チェック変更時再検索
-        });
+        cb.addEventListener('change', () => { localStorage.setItem('filter' + diff, cb.checked); document.getElementById('search').dispatchEvent(new Event('input')); });
       });
     }
 
@@ -582,60 +616,39 @@
       const urlField = document.getElementById('url');
       const rawInput = searchField.value;
       const suggestions = document.getElementById('suggestions');
-
-      // 入力欄の描画を先にブラウザへ返し、候補検索は次の短いタイマーで処理する。
       if (searchDebounceTimer !== null) clearTimeout(searchDebounceTimer);
       if (rawInput.trim() === '') {
-        suggestions.innerHTML = '';
-        suggestions.style.display = 'none';
-        searchField.style.backgroundColor = '';
-        urlField.style.backgroundColor = '';
-        urlField.value = '';
-        return;
+        suggestions.innerHTML = ''; suggestions.style.display = 'none'; searchField.style.backgroundColor = '';
+        urlField.style.backgroundColor = ''; urlField.value = ''; return;
       }
       searchDebounceTimer = setTimeout(() => runSongSearch(rawInput), 20);
     });
 
     function createSuggestionItem(song, normalizedInput = '') {
       const li = document.createElement('li');
-      const displayName = normalizedInput
-        ? highlightNormalizedMatch(song.name, normalizedInput, song._nameSearchInfo)
-        : String(song.name || '');
-      const diffColor = {
-        MAS: "#a0a",
-        ULT: "#862333",
-        WE:  "#273eba"
-      }[song.diff] || "#333";
-
+      const displayName = normalizedInput ? highlightNormalizedMatch(song.name, normalizedInput, song._nameSearchInfo) : String(song.name || '');
+      const diffColor = { MAS: "#a0a", ULT: "#862333", WE: "#273eba" }[song.diff] || "#333";
       li.innerHTML = `
         <button type="button" class="favorite-btn" aria-label="お気に入りに登録" title="お気に入りに登録">☆</button>
         <span class="diff-label" style="background:${diffColor}">${song.diff}</span>
         <span class="level-label">${song.level || '?'}</span>
         <span class="song-title">${displayName}</span>
         <button type="button" class="youtube-btn" title="YouTube動画リンクなし" aria-label="YouTube動画リンクなし" disabled>▶</button>
-        <button type="button" class="direct-link-btn" title="譜面を見る" aria-label="譜面を見る">↗</button>
+        <button type="button" class="direct-link-btn" title="画像情報を確認中" aria-label="画像情報を確認中" disabled>…</button>
       `;
       setupFavoriteButton(li.querySelector('.favorite-btn'), song);
       setupYoutubeButton(li.querySelector('.youtube-btn'), song);
+      setupChartImageButton(li.querySelector('.direct-link-btn'), song);
       li.onclick = () => {
         setSongFields(song);
-        // 選択した譜面だけ候補欄に残して、後から☆やリンクを操作できるようにする。
         const suggestions = document.getElementById('suggestions');
-        for (const candidate of Array.from(suggestions.children)) {
-          if (candidate !== li) candidate.remove();
-        }
+        for (const candidate of Array.from(suggestions.children)) if (candidate !== li) candidate.remove();
         suggestions.style.display = 'block';
-      };
-      li.querySelector('.direct-link-btn').onclick = (event) => {
-        event.stopPropagation();
-        setSongFields(song);
-        fetchAndSaveChart();
       };
       return li;
     }
 
     function updateSelectedSuggestion(item) {
-      // お気に入り・履歴側で別譜面を選んだ場合も、検索候補欄の1件を同じ譜面へ同期する。
       const suggestions = document.getElementById('suggestions');
       const canonical = resolveSongForItem(item) || item;
       suggestions.replaceChildren(createSuggestionItem(canonical));
@@ -643,167 +656,170 @@
     }
 
     function runSongSearch(rawInput) {
-      // 古い検索結果が遅れて出ないよう、現在の入力値と一致する場合だけ描画する。
       const searchField = document.getElementById('search');
       if (searchField.value !== rawInput) return;
       const urlField = document.getElementById('url');
       const input = normalizeSearchText(rawInput);
       const suggestions = document.getElementById('suggestions');
-
       if (input === '') {
-        suggestions.innerHTML = '';
-        suggestions.style.display = 'none';
-        searchField.style.backgroundColor = '';
-        urlField.style.backgroundColor = '';
-        urlField.value = '';
-        return;
+        suggestions.innerHTML = ''; suggestions.style.display = 'none'; searchField.style.backgroundColor = '';
+        urlField.style.backgroundColor = ''; urlField.value = ''; return;
       }
-
       const masEnabled = document.getElementById('filterMAS').checked;
       const ultEnabled = document.getElementById('filterULT').checked;
       const weEnabled = document.getElementById('filterWE').checked;
       const inputLength = Array.from(input).length;
       const limit = 99;
       const rankedResults = [[], [], [], [], []];
-
-      // 1回走査し、直接の曲名一致を読み仮名・英字表記の一致より前に表示する。
       for (const song of songList) {
-        if ((song.diff === 'MAS' && !masEnabled) ||
-            (song.diff === 'ULT' && !ultEnabled) ||
-            (song.diff === 'WE' && !weEnabled)) continue;
-
+        if ((song.diff === 'MAS' && !masEnabled) || (song.diff === 'ULT' && !ultEnabled) || (song.diff === 'WE' && !weEnabled)) continue;
         const rank = getSongSearchRank(song, input, inputLength);
-        if (rank >= 0 && rankedResults[rank].length < limit) {
-          rankedResults[rank].push(song);
-        }
+        if (rank >= 0 && rankedResults[rank].length < limit) rankedResults[rank].push(song);
       }
-
       const results = [];
-      for (const group of rankedResults) {
-        const remaining = limit - results.length;
-        if (remaining <= 0) break;
-        results.push(...group.slice(0, remaining));
-      }
+      for (const group of rankedResults) { const remaining = limit - results.length; if (remaining <= 0) break; results.push(...group.slice(0, remaining)); }
       suggestions.innerHTML = '';
-      if (results.length === 0) {
-        suggestions.style.display = 'none';
-        return;
-      }
-
+      if (results.length === 0) { suggestions.style.display = 'none'; return; }
       const fragment = document.createDocumentFragment();
-      for (const song of results) {
-        fragment.appendChild(createSuggestionItem(song, input));
-      }
+      for (const song of results) fragment.appendChild(createSuggestionItem(song, input));
       suggestions.appendChild(fragment);
       suggestions.style.display = 'block';
     }
 
-    document.getElementById('url').addEventListener('input', function () {
-      clearHighlightIfEmpty('url');
-    });
+    document.getElementById('url').addEventListener('input', function () { clearHighlightIfEmpty('url'); });
 
-    document.getElementById('resetBtn').addEventListener('click', () => {
-      document.getElementById('search').value = '';
-      document.getElementById('url').value = '';
-      ['search','url'].forEach(id => document.getElementById(id).style.backgroundColor = '');
-    });
-
-    async function fetchAndSaveChart() {
-      const url = document.getElementById('url').value.trim();
+    async function fetchAndSaveChart(selectedItem = null) {
+      const url = String(selectedItem?.url || document.getElementById('url').value).trim();
       if (!url.startsWith('http')) return alert('正しい譜面URLを入力してください');
-
       const parsed = parseChartUrlForImage(url);
-      if (!parsed || !parsed.id || !parsed.code) {
-        return alert('譜面URLの形式が正しくありません。viewer.php?id=曲ID&diff=mst/ult/we の形式を確認してください。');
+      if (!parsed || !parsed.id || !parsed.code) return alert('譜面URLの形式が正しくありません。viewer.php?id=曲ID&diff=mst/ult/we の形式を確認してください。');
+
+      const resolvedSong = selectedItem ? (resolveSongForItem(selectedItem) || selectedItem) : (resolveSongForItem({ url }) || { url });
+      const songId = String(resolvedSong?.id || parsed.id);
+      const diffCode = String(resolvedSong?.chart_code || parsed.imageCode || parsed.code);
+      const chartId = chartIdForItem(resolvedSong) || `${songId}${normalizeChartCode(diffCode)}`;
+      let imageInfo = getChartImageInfo(chartId);
+      let imagePath = '';
+      let overlayPath = '';
+      let isGenerated = false;
+
+      if (chartImageStatusAvailable) {
+        if (!imageInfo || !imageInfo.image) {
+          return alert('この譜面の画像はまだ登録されていません。');
+        }
+        imagePath = imageInfo.image;
+        overlayPath = imageInfo.status === 'generated' ? String(imageInfo.overlay || '') : '';
+        isGenerated = imageInfo.status === 'generated';
+      } else {
+        // status JSON未導入時のみ、旧来の公式画像パスを後方互換として試す。
+        imagePath = `resized_charts/${songId}${parsed.imageCode || diffCode}.png`;
       }
 
-      // URLのクエリ順序が違う場合や旧.htm URLでも、ID＋譜面種別で検索する。
-      const song = resolveSongForItem({ url });
-      const songId = String(song?.id || parsed.id);
-      const diffCode = String(song?.chart_code || parsed.imageCode || parsed.code);
-      const imagePath = `resized_charts/${songId}${diffCode}.png`;
-      const title = song ? song.name : `${songId}${diffCode}`;
-
+      const title = resolvedSong?.name || `${songId}${diffCode}`;
       const newTab = window.open('', '_blank');
-      if (!newTab) {
-        alert('ポップアップがブロックされました。許可してください。');
-        return;
-      }
-
-      newTab.document.write(`
-        <html>
-          <head>
-            <meta charset="utf-8">
-            <title>${title}</title>
-            <style>
-              body { margin: 0; background: rgba(0,0,0,.85); display: flex; justify-content: center; align-items: center; min-height: 100vh; color: white; font-family: sans-serif; font-size: 14px; }
-            </style>
-          </head>
-          <body>読み込み中...</body>
-        </html>
-      `);
+      if (!newTab) return alert('ポップアップがブロックされました。許可してください。');
+      newTab.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>読み込み中...</title></head><body style="margin:0;background:#171717;color:white;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;">画像を読み込み中...</body></html>');
       newTab.document.close();
 
       try {
-        const img = await loadImage(imagePath);
-        renderChartImage(newTab, img, title);
+        const baseImage = await loadImage(imagePath);
+        let overlayImage = null;
+        if (overlayPath) {
+          try { overlayImage = await loadImage(overlayPath); }
+          catch (overlayError) { console.warn('小節線オーバーレイを読み込めませんでした:', overlayError); }
+        }
+        renderChartImage(newTab, baseImage, title, { overlayImage, isGenerated });
       } catch (e) {
-        newTab.document.body.textContent = '画像の読み込みに失敗しました。譜面データが存在しない可能性があります。';
+        newTab.document.body.textContent = '画像の読み込みに失敗しました。画像状態JSONまたは画像ファイルを確認してください。';
         console.error(e);
       }
     }
 
-    function renderChartImage(newTab, loadedImage, title) {
+    function renderChartImage(newTab, loadedImage, title, options = {}) {
       const doc = newTab.document;
       doc.body.innerHTML = '';
       doc.title = title;
+      doc.body.style.cssText = 'margin:0;background:rgba(0,0,0,.92);color:white;font-family:sans-serif;';
 
-      // モバイル側はこれまでの表示のまま（ブラウザ標準のピンチズームを維持）。
-      const desktopWheelZoom = typeof newTab.matchMedia === 'function' &&
-        newTab.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      const image = doc.createElement('img');
-      image.src = loadedImage.src;
-      image.alt = title;
-      image.style.boxShadow = '0 0 20px rgba(255,255,255,0.2)';
+      const toolbar = doc.createElement('div');
+      toolbar.style.cssText = 'position:fixed;top:10px;left:10px;right:10px;z-index:10;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 10px;border-radius:7px;background:rgba(20,20,20,.82);color:#fff;font:13px sans-serif;box-sizing:border-box;';
+      if (options.isGenerated) {
+        const badge = doc.createElement('span');
+        badge.textContent = '自動生成（仮画像）';
+        badge.style.cssText = 'padding:3px 7px;border-radius:4px;background:#f6e6b5;color:#765300;font-weight:bold;';
+        toolbar.appendChild(badge);
+      }
+      let overlayElement = null;
+      if (options.overlayImage) {
+        const label = doc.createElement('label');
+        label.style.cssText = 'display:flex;align-items:center;gap:5px;cursor:pointer;';
+        const checkbox = doc.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = false;
+        checkbox.style.cssText = 'width:16px;height:16px;margin:0;';
+        const labelText = doc.createElement('span');
+        labelText.textContent = '小節線・番号を表示';
+        label.append(checkbox, labelText);
+        toolbar.appendChild(label);
+        checkbox.addEventListener('change', () => { if (overlayElement) overlayElement.style.display = checkbox.checked ? 'block' : 'none'; });
+      }
+      if (!options.isGenerated) {
+        const hint = doc.createElement('span');
+        hint.textContent = 'ホイール：拡大・縮小 ／ ドラッグ：移動';
+        hint.style.cssText = 'margin-left:auto;opacity:.8;font-size:12px;';
+        toolbar.appendChild(hint);
+      } else if (!options.overlayImage) {
+        const hint = doc.createElement('span');
+        hint.textContent = '小節線情報なし';
+        hint.style.cssText = 'opacity:.8;font-size:12px;';
+        toolbar.appendChild(hint);
+      }
+      doc.body.appendChild(toolbar);
+
+      const desktopWheelZoom = typeof newTab.matchMedia === 'function' && newTab.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const viewer = doc.createElement('div');
+      const stage = doc.createElement('div');
+      const baseElement = doc.createElement('img');
+      baseElement.src = loadedImage.src;
+      baseElement.alt = title;
+      baseElement.draggable = false;
+      baseElement.style.cssText = 'display:block;width:100%;height:100%;object-fit:fill;user-select:none;pointer-events:none;';
+      stage.appendChild(baseElement);
+
+      if (options.overlayImage) {
+        overlayElement = doc.createElement('img');
+        overlayElement.src = options.overlayImage.src;
+        overlayElement.alt = '小節線・小節番号オーバーレイ';
+        overlayElement.draggable = false;
+        overlayElement.style.cssText = 'position:absolute;inset:0;display:none;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none;';
+        stage.appendChild(overlayElement);
+      }
 
       if (!desktopWheelZoom) {
-        image.style.maxWidth = '100%';
-        image.style.height = 'auto';
-        doc.body.appendChild(image);
+        viewer.style.cssText = 'min-height:100vh;box-sizing:border-box;padding:58px 0 12px;overflow:auto;display:flex;justify-content:center;align-items:flex-start;';
+        stage.style.cssText = 'position:relative;width:100%;height:auto;max-width:100%;aspect-ratio:' + loadedImage.naturalWidth + '/' + loadedImage.naturalHeight + ';';
+        baseElement.style.height = '100%';
+        doc.body.appendChild(viewer);
+        viewer.appendChild(stage);
         return;
       }
 
       // PC: ホイールでカーソル位置を中心にズーム。拡大後はドラッグで移動できる。
-      doc.body.style.cssText = 'margin:0; padding:0; overflow:hidden; background:rgba(0,0,0,.92);';
-      const viewer = doc.createElement('div');
-      viewer.style.cssText = 'position:fixed; inset:0; overflow:hidden; cursor:grab; touch-action:auto; user-select:none;';
+      viewer.style.cssText = 'position:fixed;inset:0;overflow:hidden;cursor:grab;touch-action:auto;user-select:none;';
+      stage.style.cssText = `position:absolute;left:0;top:0;width:${loadedImage.naturalWidth}px;height:${loadedImage.naturalHeight}px;transform-origin:0 0;`;
+      baseElement.style.cssText = 'display:block;width:100%;height:100%;object-fit:fill;user-select:none;pointer-events:none;';
       doc.body.appendChild(viewer);
-      image.draggable = false;
-      image.style.position = 'absolute';
-      image.style.left = '0';
-      image.style.top = '0';
-      image.style.maxWidth = 'none';
-      image.style.width = `${loadedImage.naturalWidth}px`;
-      image.style.height = `${loadedImage.naturalHeight}px`;
-      image.style.transformOrigin = '0 0';
-      image.style.boxShadow = '0 0 20px rgba(255,255,255,0.2)';
-      viewer.appendChild(image);
+      viewer.appendChild(stage);
 
       const hint = doc.createElement('div');
       hint.textContent = 'ホイール：拡大・縮小 ／ ドラッグ：移動';
-      hint.style.cssText = 'position:fixed; top:10px; right:12px; z-index:2; padding:6px 9px; border-radius:5px; background:rgba(0,0,0,.55); color:#fff; font:12px sans-serif; pointer-events:none;';
+      hint.style.cssText = 'position:fixed;bottom:10px;right:12px;z-index:2;padding:6px 9px;border-radius:5px;background:rgba(0,0,0,.55);color:#fff;font:12px sans-serif;pointer-events:none;';
       viewer.appendChild(hint);
 
-      let scale = 1;
-      let translateX = 0;
-      let translateY = 0;
-      let drag = null;
+      let scale = 1, translateX = 0, translateY = 0, drag = null;
       const naturalWidth = loadedImage.naturalWidth;
       const naturalHeight = loadedImage.naturalHeight;
-
-      const applyTransform = () => {
-        image.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
-      };
+      const applyTransform = () => { stage.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`; };
       const fitToViewport = () => {
         const width = viewer.clientWidth || newTab.innerWidth;
         const height = viewer.clientHeight || newTab.innerHeight;
@@ -812,12 +828,8 @@
         translateY = (height - naturalHeight * scale) / 2;
         applyTransform();
       };
-
-      image.addEventListener('load', fitToViewport, { once: true });
-      // キャッシュから即時ロード済みの場合にも初期フィットを適用。
-      if (image.complete) fitToViewport();
+      fitToViewport();
       newTab.addEventListener('resize', fitToViewport);
-
       viewer.addEventListener('wheel', event => {
         event.preventDefault();
         const factor = event.deltaY < 0 ? 1.12 : 1 / 1.12;
@@ -826,15 +838,12 @@
         const ratio = nextScale / scale;
         translateX = event.clientX - (event.clientX - translateX) * ratio;
         translateY = event.clientY - (event.clientY - translateY) * ratio;
-        scale = nextScale;
-        applyTransform();
+        scale = nextScale; applyTransform();
       }, { passive: false });
-
       viewer.addEventListener('pointerdown', event => {
-        if (event.button !== 0) return;
+        if (event.button !== 0 || event.target.closest('input,label')) return;
         drag = { x: event.clientX, y: event.clientY, tx: translateX, ty: translateY };
-        viewer.style.cursor = 'grabbing';
-        viewer.setPointerCapture(event.pointerId);
+        viewer.style.cursor = 'grabbing'; viewer.setPointerCapture(event.pointerId);
       });
       viewer.addEventListener('pointermove', event => {
         if (!drag) return;
@@ -842,10 +851,7 @@
         translateY = drag.ty + event.clientY - drag.y;
         applyTransform();
       });
-      const stopDrag = () => {
-        drag = null;
-        viewer.style.cursor = 'grab';
-      };
+      const stopDrag = () => { drag = null; viewer.style.cursor = 'grab'; };
       viewer.addEventListener('pointerup', stopDrag);
       viewer.addEventListener('pointercancel', stopDrag);
       viewer.addEventListener('lostpointercapture', stopDrag);
@@ -865,13 +871,9 @@
           const code = normalizeChartCode(match[2]);
           return { id: match[1], code, imageCode: match[2].toLowerCase() };
         }
-      } catch (_) {
-        // 下の正規表現で旧URL形式を判定する。
-      }
+      } catch (_) {}
       const oldMatch = rawUrl.match(/(\d+)(mst|ult|end\d?)\.htm(?:$|[?#])/i);
-      if (oldMatch) {
-        return { id: oldMatch[1], code: normalizeChartCode(oldMatch[2]), imageCode: oldMatch[2].toLowerCase() };
-      }
+      if (oldMatch) return { id: oldMatch[1], code: normalizeChartCode(oldMatch[2]), imageCode: oldMatch[2].toLowerCase() };
       return null;
     }
 
@@ -885,213 +887,156 @@
       });
     }
 
-    function highlightField(id) {
-      const el = document.getElementById(id);
-      el.style.backgroundColor = '#fff9c4';
-    }
-
-    function clearHighlightIfEmpty(id) {
-      const el = document.getElementById(id);
-      if (el.value.trim() === "") {
-        el.style.backgroundColor = '';
-      }
-    }
-
+    function highlightField(id) { document.getElementById(id).style.backgroundColor = '#fff9c4'; }
+    function clearHighlightIfEmpty(id) { const el = document.getElementById(id); if (el.value.trim() === '') el.style.backgroundColor = ''; }
     function setSongFields(song) {
       document.getElementById('search').value = song.name;
       document.getElementById('url').value = song.url;
-      highlightField('search');
-      highlightField('url');
+      highlightField('search'); highlightField('url');
+    }
+
+    function resetInputs() {
+      const searchField = document.getElementById('search');
+      const urlField = document.getElementById('url');
+      searchField.value = '';
+      urlField.value = '';
+      ['search', 'url'].forEach(id => { document.getElementById(id).style.backgroundColor = ''; });
+      searchField.dispatchEvent(new Event('input'));
+    }
+
+    function openEnteredUrl() {
+      const rawUrl = document.getElementById('url').value.trim();
+      if (!rawUrl) {
+        alert('譜面URLを入力してください。');
+        return;
+      }
+
+      let parsedUrl;
+      try {
+        parsedUrl = new URL(rawUrl);
+      } catch (_) {
+        alert('正しいURLを入力してください。');
+        return;
+      }
+
+      if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+        alert('http または https から始まるURLを入力してください。');
+        return;
+      }
+
+      window.open(parsedUrl.href, '_blank', 'noopener,noreferrer');
     }
 
     function createUpdateContent(title, items) {
-      // 直近の更新は、開いた時点で譜面一覧を表示する。
       const wrapper = document.createElement('div');
-      const header = document.createElement('div');
-      header.className = 'recent-update-header';
-      const titleLabel = document.createElement('span');
-      titleLabel.className = 'recent-update-title';
-      titleLabel.textContent = title;
-      const countLabel = document.createElement('span');
-      countLabel.className = 'recent-update-count';
-      countLabel.textContent = `${items.length}譜面`;
-      header.append(titleLabel, countLabel);
-      wrapper.appendChild(header);
-      const songList = createSongList(items);
-      songList.classList.add('recent-update-song-list');
-      wrapper.appendChild(songList);
+      const header = document.createElement('div'); header.className = 'recent-update-header';
+      const titleLabel = document.createElement('span'); titleLabel.className = 'recent-update-title'; titleLabel.textContent = title;
+      const countLabel = document.createElement('span'); countLabel.className = 'recent-update-count'; countLabel.textContent = `${items.length}譜面`;
+      header.append(titleLabel, countLabel); wrapper.appendChild(header);
+      const songList = createSongList(items); songList.classList.add('recent-update-song-list'); wrapper.appendChild(songList);
       return wrapper;
     }
 
     function splitArchiveTitle(title) {
-      // 通常のキー例: "Mate - 2026/10/8"
-      // バージョン名がない古いキーは、日付全体を表示名として扱う。
       const match = String(title).match(/^(.*?)\s+-\s+(\d{4}\/\d{1,2}\/\d{1,2})$/);
-      if (!match) {
-        return { version: 'その他', date: String(title), title: String(title) };
-      }
+      if (!match) return { version: 'その他', date: String(title), title: String(title) };
       return { version: match[1].trim(), date: match[2], title: String(title) };
     }
 
     function createArchiveVersionSection(version, entries) {
-      // バージョン単位で折りたたみ、その中に日付単位の折りたたみを置く。
       const versionDetails = document.createElement('details');
       versionDetails.style.margin = '0.45em 0 0.45em 0.35em';
-
       const versionSummary = document.createElement('summary');
-      versionSummary.textContent = `${version}`;
-      versionSummary.style.cursor = 'pointer';
-      versionSummary.style.fontWeight = 'bold';
+      versionSummary.textContent = `${version}`; versionSummary.style.cursor = 'pointer'; versionSummary.style.fontWeight = 'bold';
       versionDetails.appendChild(versionSummary);
-
       entries.forEach(entry => {
         const dateDetails = document.createElement('details');
-        dateDetails.style.margin = '0.3em 0px 0.3em 0.8em';
-        // バージョンを開いた時点で、日付配下の譜面一覧まで見えるように初期展開する。
-        dateDetails.open = true;
-
-        const dateSummary = document.createElement('summary');
-        dateSummary.className = 'archive-date-summary';
-        dateSummary.style.cursor = 'pointer';
-        const dateLabel = document.createElement('span');
-        dateLabel.className = 'archive-date-label';
-        dateLabel.textContent = entry.date;
-        const dateCount = document.createElement('span');
-        dateCount.className = 'archive-date-count';
-        dateCount.textContent = `${entry.items.length}譜面`;
-        dateSummary.append(dateLabel, dateCount);
-        dateDetails.appendChild(dateSummary);
-        const songList = createSongList(entry.items);
-        songList.classList.add('archive-song-list');
-        dateDetails.appendChild(songList);
+        dateDetails.style.margin = '0.3em 0px 0.3em 0.8em'; dateDetails.open = true;
+        const dateSummary = document.createElement('summary'); dateSummary.className = 'archive-date-summary'; dateSummary.style.cursor = 'pointer';
+        const dateLabel = document.createElement('span'); dateLabel.className = 'archive-date-label'; dateLabel.textContent = entry.date;
+        const dateCount = document.createElement('span'); dateCount.className = 'archive-date-count'; dateCount.textContent = `${entry.items.length}譜面`;
+        dateSummary.append(dateLabel, dateCount); dateDetails.appendChild(dateSummary);
+        const songList = createSongList(entry.items); songList.classList.add('archive-song-list'); dateDetails.appendChild(songList);
         versionDetails.appendChild(dateDetails);
       });
-
       return versionDetails;
     }
 
     function createSongList(items) {
-      const ul = document.createElement('ul');
-      ul.style.listStyle = 'none';
-      ul.style.padding = '0';
-
+      const ul = document.createElement('ul'); ul.style.listStyle = 'none'; ul.style.padding = '0';
       items.forEach(item => {
-        const li = document.createElement('li');
-        li.className = 'suggestion-item';
+        const li = document.createElement('li'); li.className = 'suggestion-item';
         li.innerHTML = `
           <button type="button" class="favorite-btn" aria-label="お気に入りに登録" title="お気に入りに登録">☆</button>
           <span class="diff-label" style="background:${getColor(item.diff)}">${item.diff}</span>
           <span class="level-label">${item.level || '?'}</span>
           <span class="song-title">${item.name}</span>
           <button type="button" class="youtube-btn" title="YouTube動画リンクなし" aria-label="YouTube動画リンクなし" disabled>▶</button>
-          <button type="button" class="direct-link-btn" title="譜面を見る" aria-label="譜面を見る">↗</button>
+          <button type="button" class="direct-link-btn" title="画像情報を確認中" aria-label="画像情報を確認中" disabled>…</button>
         `;
         setupFavoriteButton(li.querySelector('.favorite-btn'), item);
         setupYoutubeButton(li.querySelector('.youtube-btn'), item);
-        li.onclick = () => {
-          setSongFields(item);
-          updateSelectedSuggestion(item);
-        };
-        li.querySelector('.direct-link-btn').onclick = (event) => {
-          event.stopPropagation();
-          setSongFields(item);
-          updateSelectedSuggestion(item);
-          fetchAndSaveChart();
-        };
+        setupChartImageButton(li.querySelector('.direct-link-btn'), item);
+        li.onclick = () => { setSongFields(item); updateSelectedSuggestion(item); };
         ul.appendChild(li);
       });
-
       return ul;
     }
 
-    // diff_songs.json は起動時に曲一覧とは独立して取得する。
-    // ページ復帰時にも再取得するため、通信中の重複呼び出しを抑止する。
     let recentLoadInProgress = false;
     async function loadRecentSongs() {
       if (recentLoadInProgress) return;
       recentLoadInProgress = true;
       try {
         const data = await fetchFreshJson('./diff_songs.json');
-        if (!data || typeof data !== 'object' || Array.isArray(data)) {
-          throw new Error('diff_songs.json の形式が正しくありません');
-        }
-
+        if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('diff_songs.jsonの形式が正しくありません');
         const latestContainer = document.getElementById('recentContainer');
         const archiveContainer = document.getElementById('recentArchiveContainer');
-        const recentDetails = document.getElementById('recentSongs');
+        latestContainer.innerHTML = ''; archiveContainer.innerHTML = '';
 
-        latestContainer.innerHTML = '';
-        archiveContainer.innerHTML = '';
-
-        const titles = Object.keys(data).reverse(); // 新しい順
-        if (titles.length === 0) return;
-
-        // 直近の更新
-        const latestTitle = titles[0];
-        latestContainer.appendChild(
-          createUpdateContent(latestTitle, data[latestTitle], false)
+        const filteredData = Object.fromEntries(
+          Object.entries(data)
+            .map(([title, items]) => [title, Array.isArray(items) ? items.filter(isUsableSongRecord) : []])
+            .filter(([, items]) => items.length > 0)
         );
-
-        // 過去分は「バージョン > 日付 > 譜面」の3段階で折りたたむ。
-        // titles は新しい順なので、バージョンと日付の並びも新しい順になる。
+        const titles = Object.keys(filteredData).reverse();
+        if (titles.length === 0) return;
+        latestContainer.appendChild(createUpdateContent(titles[0], filteredData[titles[0]]));
         const archiveByVersion = new Map();
         titles.slice(1).forEach(title => {
           const parsed = splitArchiveTitle(title);
           if (!archiveByVersion.has(parsed.version)) archiveByVersion.set(parsed.version, []);
-          archiveByVersion.get(parsed.version).push({
-            date: parsed.date,
-            title: parsed.title,
-            items: Array.isArray(data[title]) ? data[title] : []
-          });
+          archiveByVersion.get(parsed.version).push({ date: parsed.date, title: parsed.title, items: filteredData[title] });
         });
-
-        archiveByVersion.forEach((entries, version) => {
-          archiveContainer.appendChild(createArchiveVersionSection(version, entries));
-        });
-
-      } catch (err) {
-        console.error('diff_songs.json の読み込みに失敗:', err);
-      } finally {
-        recentLoadInProgress = false;
-      }
+        archiveByVersion.forEach((entries, version) => archiveContainer.appendChild(createArchiveVersionSection(version, entries)));
+      } catch (err) { console.error('diff_songs.jsonの読み込みに失敗:', err); }
+      finally { recentLoadInProgress = false; }
     }
 
-    function getColor(diff) {
-      return {
-        MAS: "#a0a",
-        ULT: "#862333",
-        WE:  "#273eba"
-      }[diff] || "#333";
-    }
+    function getColor(diff) { return { MAS: '#a0a', ULT: '#862333', WE: '#273eba' }[diff] || '#333'; }
 
     function copyText(id, btn) {
       const el = document.getElementById(id);
       const text = el.value.trim();
       if (!text) return;
-
       navigator.clipboard.writeText(text).then(() => {
-        btn.textContent = "✓";
-        setTimeout(() => {
-          btn.textContent = "📋";
-        }, 1000);
-      }).catch(err => {
-        // alert("コピーに失敗しました");
-        console.error(err);
-      });
+        btn.textContent = '✓';
+        setTimeout(() => { btn.textContent = '📋'; }, 1000);
+      }).catch(err => console.error(err));
     }
 
-    // 初期化。最近追加された譜面は重い検索データの準備を待たずに表示する。
+    // 初期化
     loadPrefs();
     loadFavorites();
+    loadChartImageStatus();
     loadSongList();
     loadRecentSongs();
 
-    // スマホでブラウザ/アプリから戻ってきたときも最新の差分JSONを確認。
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) loadRecentSongs();
+      if (!document.hidden) { loadRecentSongs(); loadChartImageStatus(); }
     });
     window.addEventListener('pageshow', event => {
-      if (event.persisted) loadRecentSongs();
+      if (event.persisted) { loadRecentSongs(); loadChartImageStatus(); }
     });
   </script>
 </body>

@@ -7,7 +7,16 @@
 !/index.html
 !/prev_chunithm_songs.json
 !/diff_songs.json
+!/chart_image_status.json
 
-# index.htmlから直接参照する譜面画像は公開する
+# 公式譜面画像
 !/resized_charts/
 !/resized_charts/**
+
+# 自動生成譜面画像：ベースWebPと小節線オーバーレイだけ公開
+!/generated_charts/
+/generated_charts/*
+!/generated_charts/*.webp
+!/generated_charts/*_overlay.png
+
+# generated_charts配下のmanifest・作業用動画・バックアップは公開しない
