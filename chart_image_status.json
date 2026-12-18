@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-14T18:43:35.471953+00:00",
+  "generated_at_utc": "2026-12-18T13:43:54.752618+00:00",
   "charts": {
     "000we": {
       "status": "official",
@@ -1229,6 +1229,14 @@
     "318we": {
       "status": "official",
       "image": "resized_charts/318we.png"
+    },
+    "319we": {
+      "status": "official",
+      "image": "resized_charts/319we.png"
+    },
+    "320we": {
+      "status": "official",
+      "image": "resized_charts/320we.png"
     },
     "01001mst": {
       "status": "official",
@@ -9669,64 +9677,44 @@
       "image": "resized_charts/11082mst.png"
     },
     "11083mst": {
-      "status": "generated",
-      "image": "generated_charts/11083mst.webp",
-      "overlay": null,
-      "has_overlay": false
+      "status": "official",
+      "image": "resized_charts/11083mst.png"
     },
     "11083ult": {
-      "status": "generated",
-      "image": "generated_charts/11083ult.webp",
-      "overlay": null,
-      "has_overlay": false
+      "status": "official",
+      "image": "resized_charts/11083ult.png"
     },
     "11084mst": {
-      "status": "generated",
-      "image": "generated_charts/11084mst.webp",
-      "overlay": null,
-      "has_overlay": false
+      "status": "official",
+      "image": "resized_charts/11084mst.png"
     },
     "11085mst": {
-      "status": "generated",
-      "image": "generated_charts/11085mst.webp",
-      "overlay": null,
-      "has_overlay": false
+      "status": "official",
+      "image": "resized_charts/11085mst.png"
     },
     "11086mst": {
-      "status": "generated",
-      "image": "generated_charts/11086mst.webp",
-      "overlay": null,
-      "has_overlay": false
+      "status": "official",
+      "image": "resized_charts/11086mst.png"
     },
     "11087mst": {
-      "status": "generated",
-      "image": "generated_charts/11087mst.webp",
-      "overlay": null,
-      "has_overlay": false
+      "status": "official",
+      "image": "resized_charts/11087mst.png"
     },
     "11088mst": {
-      "status": "generated",
-      "image": "generated_charts/11088mst.webp",
-      "overlay": null,
-      "has_overlay": false
+      "status": "official",
+      "image": "resized_charts/11088mst.png"
     },
     "11089mst": {
-      "status": "generated",
-      "image": "generated_charts/11089mst.webp",
-      "overlay": null,
-      "has_overlay": false
+      "status": "official",
+      "image": "resized_charts/11089mst.png"
     },
     "11090mst": {
-      "status": "generated",
-      "image": "generated_charts/11090mst.webp",
-      "overlay": null,
-      "has_overlay": false
+      "status": "official",
+      "image": "resized_charts/11090mst.png"
     },
     "11091mst": {
-      "status": "generated",
-      "image": "generated_charts/11091mst.webp",
-      "overlay": null,
-      "has_overlay": false
+      "status": "official",
+      "image": "resized_charts/11091mst.png"
     },
     "11092mst": {
       "status": "official",
@@ -9797,10 +9785,8 @@
       "image": "resized_charts/11108mst.png"
     },
     "11109mst": {
-      "status": "generated",
-      "image": "generated_charts/11109mst.webp",
-      "overlay": null,
-      "has_overlay": false
+      "status": "official",
+      "image": "resized_charts/11109mst.png"
     }
   }
 }

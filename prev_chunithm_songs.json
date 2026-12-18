@@ -2385,15 +2385,16 @@
     "genre": "WORLD'S END",
     "diff": "WE",
     "chart_code": "we",
-    "youtube_id": "DWCb4IF1dl0",
+    "youtube_id": "rNUx33rVbZE",
     "youtube_ids": [
-      "DWCb4IF1dl0"
+      "aQO17ymVOqc",
+      "rNUx33rVbZE"
     ],
     "title_search_hira": "がんぐきょうそうきょく しゅうえん",
     "artist_search_hira": "きくお",
     "title_search_abc": "gangukyousoukyoku shuuen",
     "artist_search_abc": "kikuo",
-    "source_deleted": true,
+    "source_deleted": false,
     "logo": "ch03",
     "source_level": "蔵5"
   },
@@ -7602,6 +7603,56 @@
     "source_deleted": false,
     "logo": "ch11",
     "source_level": "両5"
+  },
+  {
+    "id": "319",
+    "chart_code": "we",
+    "name": "ウニ",
+    "bpm": 186,
+    "chain": 1208,
+    "composer": "Adeliae",
+    "notes_designer": "ダメージノーツに当たらないよ うに",
+    "level": "避3",
+    "url": "https://sdvx.in/chunithm/_/viewer.php?id=319&diff=we",
+    "genre": "WORLD'S END",
+    "diff": "WE",
+    "youtube_id": "jcZVjQemuAM",
+    "youtube_ids": [
+      "RDllDKRsiaY",
+      "jcZVjQemuAM"
+    ],
+    "title_search_hira": "うに",
+    "artist_search_hira": "あでりー",
+    "title_search_abc": "uni",
+    "artist_search_abc": "adeliae",
+    "source_deleted": false,
+    "logo": "ch11+",
+    "source_level": "避3"
+  },
+  {
+    "id": "320",
+    "chart_code": "we",
+    "name": "ハイファイ☆デイズ",
+    "bpm": 191,
+    "chain": 2586,
+    "composer": "佐々木千枝、櫻井桃華、市原仁奈、龍崎薫、赤城みりあ「アイドルマスター シンデレラガールズ」",
+    "notes_designer": "顔上げて一緒にLet's Go!!",
+    "level": "跳2",
+    "url": "https://sdvx.in/chunithm/_/viewer.php?id=320&diff=we",
+    "genre": "WORLD'S END",
+    "diff": "WE",
+    "youtube_id": "q8nz72WWYT4",
+    "youtube_ids": [
+      "KZ2j3Wtgxy4",
+      "q8nz72WWYT4"
+    ],
+    "title_search_hira": "はいふぁいでいず",
+    "artist_search_hira": "ささきちえ さくらいももか いちはらにな りゅうざきかおる あかぎみりあ あいどるますたーしんでれらがーるず",
+    "title_search_abc": "hifidays",
+    "artist_search_abc": "sasakichie sakuraimomoka ichiharanina ryuuzakikaoru akagimiria idolmaster cinderellagirls",
+    "source_deleted": false,
+    "logo": "ch11+",
+    "source_level": "跳2"
   },
   {
     "id": "01001",
@@ -58381,7 +58432,7 @@
     "chain": 1214,
     "composer": "ryo (supercell), 月見ヤチヨ (cv.早見沙織)",
     "notes_designer": "ロシェ＠ペンギン",
-    "level": "_12+",
+    "level": "12+",
     "url": "https://sdvx.in/chunithm/_/viewer.php?id=11083&diff=mst",
     "genre": "POPS & ANIME",
     "diff": "MAS",
@@ -58396,7 +58447,7 @@
     "artist_search_abc": "",
     "source_deleted": false,
     "logo": "",
-    "source_level": "{'bsc': '_2', 'adv': '_6', 'exp': '_9+', 'mst': '_12+', 'ult': '_14'}"
+    "source_level": "{'bsc': '_2', 'adv': '_6', 'exp': '9+', 'mst': '12+', 'ult': '14'}"
   },
   {
     "id": "11083",
@@ -58406,7 +58457,7 @@
     "chain": 1447,
     "composer": "ryo (supercell), 月見ヤチヨ (cv.早見沙織)",
     "notes_designer": "ミストルティン＠ツクヨミ",
-    "level": "_14",
+    "level": "14",
     "url": "https://sdvx.in/chunithm/_/viewer.php?id=11083&diff=ult",
     "genre": "POPS & ANIME",
     "diff": "ULT",
@@ -58421,7 +58472,7 @@
     "artist_search_abc": "",
     "source_deleted": false,
     "logo": "",
-    "source_level": "{'bsc': '_2', 'adv': '_6', 'exp': '_9+', 'mst': '_12+', 'ult': '_14'}"
+    "source_level": "{'bsc': '_2', 'adv': '_6', 'exp': '9+', 'mst': '12+', 'ult': '14'}"
   },
   {
     "id": "11084",
@@ -58431,7 +58482,7 @@
     "chain": 1690,
     "composer": "kz, かぐや (cv.夏吉ゆうこ)",
     "notes_designer": "イノシカ提灯",
-    "level": "_12+",
+    "level": "12+",
     "url": "https://sdvx.in/chunithm/_/viewer.php?id=11084&diff=mst",
     "genre": "POPS & ANIME",
     "diff": "MAS",
@@ -58446,7 +58497,7 @@
     "artist_search_abc": "",
     "source_deleted": false,
     "logo": "",
-    "source_level": "{'bsc': '_3', 'adv': '_5', 'exp': '_9', 'mst': '_12+', 'ult': ''}"
+    "source_level": "{'bsc': '_3', 'adv': '_5', 'exp': '9', 'mst': '12+', 'ult': ''}"
   },
   {
     "id": "11085",
@@ -58456,7 +58507,7 @@
     "chain": 883,
     "composer": "米津玄師",
     "notes_designer": "Luxizhel",
-    "level": "_13+",
+    "level": "13+",
     "url": "https://sdvx.in/chunithm/_/viewer.php?id=11085&diff=mst",
     "genre": "POPS & ANIME",
     "diff": "MAS",
@@ -58471,7 +58522,7 @@
     "artist_search_abc": "",
     "source_deleted": false,
     "logo": "",
-    "source_level": "{'bsc': '_2', 'adv': '_5', 'exp': '_9+', 'mst': '_13+', 'ult': ''}"
+    "source_level": "{'bsc': '_2', 'adv': '_5', 'exp': '9+', 'mst': '13+', 'ult': ''}"
   },
   {
     "id": "11086",
@@ -58481,7 +58532,7 @@
     "chain": 1521,
     "composer": "GRANRODEO",
     "notes_designer": "ミニミライト",
-    "level": "_12+",
+    "level": "12+",
     "url": "https://sdvx.in/chunithm/_/viewer.php?id=11086&diff=mst",
     "genre": "POPS & ANIME",
     "diff": "MAS",
@@ -58496,7 +58547,7 @@
     "artist_search_abc": "",
     "source_deleted": false,
     "logo": "",
-    "source_level": "{'bsc': '_3', 'adv': '_6', 'exp': '_9+', 'mst': '_12+', 'ult': ''}"
+    "source_level": "{'bsc': '_3', 'adv': '_6', 'exp': '9+', 'mst': '12+', 'ult': ''}"
   },
   {
     "id": "11087",
@@ -58506,7 +58557,7 @@
     "chain": 1888,
     "composer": "しぐれうい (9) vs. しぐれうい (16)",
     "notes_designer": "救済のじゃこレモン",
-    "level": "_13+",
+    "level": "13+",
     "url": "https://sdvx.in/chunithm/_/viewer.php?id=11087&diff=mst",
     "genre": "POPS & ANIME",
     "diff": "MAS",
@@ -58521,7 +58572,7 @@
     "artist_search_abc": "",
     "source_deleted": false,
     "logo": "",
-    "source_level": "{'bsc': '_3', 'adv': '_6', 'exp': '_9', 'mst': '_13+', 'ult': ''}"
+    "source_level": "{'bsc': '_3', 'adv': '_6', 'exp': '9', 'mst': '13+', 'ult': ''}"
   },
   {
     "id": "11088",
@@ -58531,7 +58582,7 @@
     "chain": 2430,
     "composer": "ryo (supercell), かぐや (cv.夏吉ゆうこ)",
     "notes_designer": "みぞれヤナギ",
-    "level": "_14",
+    "level": "14",
     "url": "https://sdvx.in/chunithm/_/viewer.php?id=11088&diff=mst",
     "genre": "niconico",
     "diff": "MAS",
@@ -58546,7 +58597,7 @@
     "artist_search_abc": "",
     "source_deleted": false,
     "logo": "",
-    "source_level": "{'bsc': '_3', 'adv': '_6', 'exp': '_9+', 'mst': '_14', 'ult': ''}"
+    "source_level": "{'bsc': '_3', 'adv': '_6', 'exp': '9+', 'mst': '14', 'ult': ''}"
   },
   {
     "id": "11089",
@@ -58556,7 +58607,7 @@
     "chain": 1217,
     "composer": "なきそ",
     "notes_designer": "夕凪アロエ",
-    "level": "_14",
+    "level": "14",
     "url": "https://sdvx.in/chunithm/_/viewer.php?id=11089&diff=mst",
     "genre": "niconico",
     "diff": "MAS",
@@ -58571,7 +58622,7 @@
     "artist_search_abc": "",
     "source_deleted": false,
     "logo": "",
-    "source_level": "{'bsc': '_3', 'adv': '_6', 'exp': '_10+', 'mst': '_14', 'ult': ''}"
+    "source_level": "{'bsc': '_3', 'adv': '_6', 'exp': '10+', 'mst': '14', 'ult': ''}"
   },
   {
     "id": "11090",
@@ -58581,7 +58632,7 @@
     "chain": 1259,
     "composer": "雨良 Amala",
     "notes_designer": "そらいろカリン",
-    "level": "_13",
+    "level": "13",
     "url": "https://sdvx.in/chunithm/_/viewer.php?id=11090&diff=mst",
     "genre": "niconico",
     "diff": "MAS",
@@ -58596,7 +58647,7 @@
     "artist_search_abc": "",
     "source_deleted": false,
     "logo": "",
-    "source_level": "{'bsc': '_2', 'adv': '_5', 'exp': '_9+', 'mst': '_13', 'ult': ''}"
+    "source_level": "{'bsc': '_2', 'adv': '_5', 'exp': '9+', 'mst': '13', 'ult': ''}"
   },
   {
     "id": "11091",
@@ -58605,8 +58656,8 @@
     "bpm": 139,
     "chain": 1527,
     "composer": "DECO*27",
-    "notes_designer": "",
-    "level": "_12+",
+    "notes_designer": "ミニミライト",
+    "level": "12+",
     "url": "https://sdvx.in/chunithm/_/viewer.php?id=11091&diff=mst",
     "genre": "niconico",
     "diff": "MAS",
@@ -58621,7 +58672,7 @@
     "artist_search_abc": "",
     "source_deleted": false,
     "logo": "",
-    "source_level": "{'bsc': '_2', 'adv': '_5', 'exp': '_9', 'mst': '_12+', 'ult': ''}"
+    "source_level": "{'bsc': '_2', 'adv': '_5', 'exp': '9', 'mst': '12+', 'ult': ''}"
   },
   {
     "id": "11092",
@@ -58978,7 +59029,7 @@
     "chart_code": "mst",
     "name": "メイクアップ♡マイえんじぇる！",
     "bpm": 174,
-    "chain": null,
+    "chain": 1843,
     "composer": "ハム feat.すずしろ",
     "notes_designer": "ミニミライト",
     "level": "13",
@@ -59052,22 +59103,25 @@
     "id": "11109",
     "chart_code": "mst",
     "name": "十万年の孤独",
-    "bpm": null,
-    "chain": null,
+    "bpm": 192,
+    "chain": 2601,
     "composer": "tokiwa feat.Es",
-    "notes_designer": "",
-    "level": "_14+",
+    "notes_designer": "からくるみ",
+    "level": "14+",
     "url": "https://sdvx.in/chunithm/_/viewer.php?id=11109&diff=mst",
     "genre": "ORIGINAL",
     "diff": "MAS",
-    "youtube_id": "",
-    "youtube_ids": [],
+    "youtube_id": "Z8bPCPLFb8A",
+    "youtube_ids": [
+      "GFVQ4WFbypk",
+      "Z8bPCPLFb8A"
+    ],
     "title_search_hira": "",
     "artist_search_hira": "",
     "title_search_abc": "",
     "artist_search_abc": "",
     "source_deleted": false,
     "logo": "",
-    "source_level": "{'bsc': '_3', 'adv': '_6', 'exp': '_10', 'mst': '_14+', 'ult': ''}"
+    "source_level": "{'bsc': '_3', 'adv': '_6', 'exp': '10', 'mst': '14+', 'ult': ''}"
   }
 ]

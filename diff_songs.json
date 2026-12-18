@@ -2306,9 +2306,9 @@
       "chart_code": "mst",
       "name": "十万年の孤独",
       "diff": "MAS",
-      "level": "_14+",
+      "level": "14+",
       "url": "https://sdvx.in/chunithm/_/viewer.php?id=11109&diff=mst",
-      "youtube_id": ""
+      "youtube_id": "Z8bPCPLFb8A"
     },
     {
       "id": "11108",
@@ -2468,7 +2468,7 @@
       "chart_code": "mst",
       "name": "愛言葉V",
       "diff": "MAS",
-      "level": "_12+",
+      "level": "12+",
       "url": "https://sdvx.in/chunithm/_/viewer.php?id=11091&diff=mst",
       "youtube_id": "ZmkRHTrmSi0"
     },
@@ -2477,7 +2477,7 @@
       "chart_code": "mst",
       "name": "バゥムクゥヘン・エンドロゥル",
       "diff": "MAS",
-      "level": "_13",
+      "level": "13",
       "url": "https://sdvx.in/chunithm/_/viewer.php?id=11090&diff=mst",
       "youtube_id": "P0DTGSlcUgY"
     },
@@ -2486,7 +2486,7 @@
       "chart_code": "mst",
       "name": "いますぐ輪廻",
       "diff": "MAS",
-      "level": "_14",
+      "level": "14",
       "url": "https://sdvx.in/chunithm/_/viewer.php?id=11089&diff=mst",
       "youtube_id": "eDr2Fe6EgAE"
     },
@@ -2495,7 +2495,7 @@
       "chart_code": "mst",
       "name": "メルト CPK! Remix (かぐや ver.)",
       "diff": "MAS",
-      "level": "_14",
+      "level": "14",
       "url": "https://sdvx.in/chunithm/_/viewer.php?id=11088&diff=mst",
       "youtube_id": "71v7FOmw7pQ"
     },
@@ -2504,7 +2504,7 @@
       "chart_code": "mst",
       "name": "ウィマーマ・サーガ",
       "diff": "MAS",
-      "level": "_13+",
+      "level": "13+",
       "url": "https://sdvx.in/chunithm/_/viewer.php?id=11087&diff=mst",
       "youtube_id": "Lmn75ZL8Ofw"
     },
@@ -2513,7 +2513,7 @@
       "chart_code": "mst",
       "name": "GO GO PARADISE!!",
       "diff": "MAS",
-      "level": "_12+",
+      "level": "12+",
       "url": "https://sdvx.in/chunithm/_/viewer.php?id=11086&diff=mst",
       "youtube_id": "7gbOxZnkaYE"
     },
@@ -2522,7 +2522,7 @@
       "chart_code": "mst",
       "name": "IRIS OUT",
       "diff": "MAS",
-      "level": "_13+",
+      "level": "13+",
       "url": "https://sdvx.in/chunithm/_/viewer.php?id=11085&diff=mst",
       "youtube_id": "x06G4Mrz84Y"
     },
@@ -2531,7 +2531,7 @@
       "chart_code": "mst",
       "name": "Reply",
       "diff": "MAS",
-      "level": "_12+",
+      "level": "12+",
       "url": "https://sdvx.in/chunithm/_/viewer.php?id=11084&diff=mst",
       "youtube_id": "WuwZvZgNWQU"
     },
@@ -2540,7 +2540,7 @@
       "chart_code": "mst",
       "name": "Ex-Otogibanashi (Anime ver.)",
       "diff": "MAS",
-      "level": "_12+",
+      "level": "12+",
       "url": "https://sdvx.in/chunithm/_/viewer.php?id=11083&diff=mst",
       "youtube_id": "5o5OucDmsfY"
     },
@@ -2549,9 +2549,27 @@
       "chart_code": "ult",
       "name": "Ex-Otogibanashi (Anime ver.)",
       "diff": "ULT",
-      "level": "_14",
+      "level": "14",
       "url": "https://sdvx.in/chunithm/_/viewer.php?id=11083&diff=ult",
       "youtube_id": "q-0Tu9Yal3A"
+    },
+    {
+      "id": "319",
+      "chart_code": "we",
+      "name": "ウニ",
+      "diff": "WE",
+      "level": "避3",
+      "url": "https://sdvx.in/chunithm/_/viewer.php?id=319&diff=we",
+      "youtube_id": "jcZVjQemuAM"
+    },
+    {
+      "id": "320",
+      "chart_code": "we",
+      "name": "ハイファイ☆デイズ",
+      "diff": "WE",
+      "level": "跳2",
+      "url": "https://sdvx.in/chunithm/_/viewer.php?id=320&diff=we",
+      "youtube_id": "q8nz72WWYT4"
     }
   ]
 }
