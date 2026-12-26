@@ -1056,35 +1056,91 @@
     }
 
     let recentLoadInProgress = false;
+    function provisionalHistoryDateFromUtc(value) {
+      const parsed = new Date(String(value || ''));
+      if (Number.isNaN(parsed.getTime())) return '';
+      const jst = new Date(parsed.getTime() + 9 * 60 * 60 * 1000);
+      return `${jst.getUTCFullYear()}/${String(jst.getUTCMonth() + 1).padStart(2, '0')}/${String(jst.getUTCDate()).padStart(2, '0')}`;
+    }
+
+    function recentHistoryDateValue(value) {
+      const match = String(value || '').match(/(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+      if (!match) return 0;
+      return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])).getTime();
+    }
+
     async function loadRecentSongs() {
       if (recentLoadInProgress) return;
       recentLoadInProgress = true;
       try {
-        const data = await fetchFreshJson('./diff_songs.json');
+        const [data, provisionalRows] = await Promise.all([
+          fetchFreshJson('./diff_songs.json').catch(() => ({})),
+          fetchFreshJson('./config/provisional_songs.json').catch(() => [])
+        ]);
         if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('diff_songs.jsonの形式が正しくありません');
         const latestContainer = document.getElementById('recentContainer');
         const archiveContainer = document.getElementById('recentArchiveContainer');
         latestContainer.innerHTML = ''; archiveContainer.innerHTML = '';
 
-        const filteredData = Object.fromEntries(
-          Object.entries(data)
-            .map(([title, items]) => [title, Array.isArray(items) ? items.filter(isUsableSongRecord) : []])
-            .filter(([, items]) => items.length > 0)
-        );
-        const titles = Object.keys(filteredData).reverse();
-        if (titles.length === 0) return;
-        latestContainer.appendChild(createUpdateContent(titles[0], filteredData[titles[0]]));
-        const archiveByVersion = new Map();
-        titles.slice(1).forEach(title => {
+        const entriesByTitle = new Map();
+        const officialTitles = Object.keys(data).reverse();
+        officialTitles.forEach((title, index) => {
+          const items = Array.isArray(data[title]) ? data[title] : [];
           const parsed = splitArchiveTitle(title);
+          entriesByTitle.set(title, {
+            title, items: items.slice(), date: parsed.date,
+            timestamp: recentHistoryDateValue(parsed.date), priority: -index
+          });
+        });
+
+        if (Array.isArray(provisionalRows)) {
+          for (const row of provisionalRows) {
+            if (!row || typeof row !== 'object') continue;
+            if (String(row.provisional_status || 'active') !== 'active') continue;
+            const name = String(row.name || '').trim();
+            const chartCode = String(row.chart_code || '').trim();
+            const youtubeId = String(row.youtube_id || '').trim();
+            if (!name || !chartCode || !/^[A-Za-z0-9_-]{11}$/.test(youtubeId)) continue;
+
+            const releaseName = String(row.release_name || 'YouTube仮登録').trim() || 'YouTube仮登録';
+            const releaseDate = String(row.release_date || provisionalHistoryDateFromUtc(row.created_at_utc) || '').trim() || '日付不明';
+            const title = `${releaseName} - ${releaseDate}`;
+            let entry = entriesByTitle.get(title);
+            if (!entry) {
+              entry = {
+                title, items: [], date: releaseDate,
+                timestamp: recentHistoryDateValue(releaseDate), priority: 100000
+              };
+              entriesByTitle.set(title, entry);
+            }
+            const chartId = String(row.chart_id || `${row.id || ''}${chartCode}`);
+            if (entry.items.some(item => String(item.chart_id || '') === chartId)) continue;
+            entry.items.push({
+              id: String(row.id || ''), chart_code: chartCode, chart_id: chartId,
+              name, diff: String(row.diff || ''), level: String(row.level || ''), url: '',
+              youtube_id: youtubeId, youtube_ids: [youtubeId],
+              provisional_youtube_id: youtubeId, youtube_url: String(row.youtube_url || ''),
+              speed: String(row.speed || ''), provisional: true
+            });
+          }
+        }
+
+        const history = Array.from(entriesByTitle.values())
+          .filter(entry => entry.items.length > 0)
+          .sort((a, b) => (b.timestamp - a.timestamp) || (b.priority - a.priority));
+        if (history.length === 0) return;
+        latestContainer.appendChild(createUpdateContent(history[0].title, history[0].items));
+
+        const archiveByVersion = new Map();
+        history.slice(1).forEach(entry => {
+          const parsed = splitArchiveTitle(entry.title);
           if (!archiveByVersion.has(parsed.version)) archiveByVersion.set(parsed.version, []);
-          archiveByVersion.get(parsed.version).push({ date: parsed.date, title: parsed.title, items: filteredData[title] });
+          archiveByVersion.get(parsed.version).push({ date: parsed.date, title: parsed.title, items: entry.items });
         });
         archiveByVersion.forEach((entries, version) => archiveContainer.appendChild(createArchiveVersionSection(version, entries)));
-      } catch (err) { console.error('diff_songs.jsonの読み込みに失敗:', err); }
+      } catch (err) { console.error('最近追加された譜面の読み込みに失敗:', err); }
       finally { recentLoadInProgress = false; }
     }
-
     function getColor(diff) { return { MAS: '#a0a', ULT: '#862333', WE: '#273eba' }[diff] || '#333'; }
 
     function copyText(id, btn) {
