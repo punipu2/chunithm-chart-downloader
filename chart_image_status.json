@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-18T13:43:54.752618+00:00",
+  "generated_at_utc": "2026-12-26T13:37:23.049725+00:00",
   "charts": {
     "000we": {
       "status": "official",
@@ -9787,6 +9787,30 @@
     "11109mst": {
       "status": "official",
       "image": "resized_charts/11109mst.png"
+    },
+    "yt_AkllD-k-Krw_mst": {
+      "status": "generated",
+      "image": "generated_charts/yt_AkllD-k-Krw_mst.webp",
+      "overlay": null,
+      "has_overlay": false
+    },
+    "yt_wkkU7LhJe2A_mst": {
+      "status": "generated",
+      "image": "generated_charts/yt_wkkU7LhJe2A_mst.webp",
+      "overlay": null,
+      "has_overlay": false
+    },
+    "yt_fYTgyXLE15o_mst": {
+      "status": "generated",
+      "image": "generated_charts/yt_fYTgyXLE15o_mst.webp",
+      "overlay": null,
+      "has_overlay": false
+    },
+    "yt_dHJDoeKuKKE_ult": {
+      "status": "generated",
+      "image": "generated_charts/yt_dHJDoeKuKKE_ult.webp",
+      "overlay": null,
+      "has_overlay": false
     }
   }
 }

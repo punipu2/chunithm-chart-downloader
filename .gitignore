@@ -8,6 +8,9 @@
 !/prev_chunithm_songs.json
 !/diff_songs.json
 !/chart_image_status.json
+!/config/
+/config/*
+!/config/provisional_songs.json
 
 # 公式譜面画像
 !/resized_charts/

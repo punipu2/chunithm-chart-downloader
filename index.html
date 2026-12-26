@@ -122,7 +122,7 @@
 </head>
 <body>
   <div class="container">
-    <h1>CHUNITHM 譜面検索ツール <span class="version">v2.3.1</span></h1>
+    <h1>CHUNITHM 譜面検索ツール <span class="version">v2.3.2</span></h1>
 
     <div class="section">
       <div class="note">
@@ -178,7 +178,7 @@
       </div>
     </div>
 
-    <div class="note">譜面データ更新日：2026/12/18</div>
+    <div class="note">譜面データ更新日：2026/12/26</div>
     <div id="preview"></div>
   </div>
 
@@ -212,6 +212,7 @@
           song._nameSearchInfo = normalizeSearchWithMap(String(song.name || ''));
         }
         songList.push(...validSongs);
+        await loadProvisionalCatalog();
 
         if (rejectedCount > 0) {
           console.warn(`${rejectedCount}件の不完全な譜面データを除外しました。`);
@@ -222,6 +223,46 @@
       } catch (err) {
         alert("譜面データの読み込みに失敗しました。JSONファイルを確認してください。");
         console.error(err);
+      }
+    }
+
+    async function loadProvisionalCatalog() {
+      try {
+        const rows = await fetchFreshJson('./config/provisional_songs.json');
+        if (!Array.isArray(rows)) throw new Error('provisional_songs.jsonは配列である必要があります');
+        let favoritesMigrated = false;
+        for (const row of rows) {
+          if (!row || typeof row !== 'object') continue;
+          const status = String(row.provisional_status || 'active');
+          if (status === 'reconciled' && row.official_chart_id) {
+            const official = songList.find(song => chartIdForItem(song) === String(row.official_chart_id));
+            const youtubeId = String(row.youtube_id || '').trim();
+            if (official && /^[A-Za-z0-9_-]{11}$/.test(youtubeId)) {
+              official.provisional_youtube_id = youtubeId;
+            }
+            if (official) {
+              const provisionalKey = chartIdentity(row);
+              const officialKey = chartIdentity(official);
+              if (provisionalKey && officialKey && favorites.has(provisionalKey)) {
+                const savedOfficial = favoriteSnapshot(official);
+                if (/^[A-Za-z0-9_-]{11}$/.test(youtubeId)) savedOfficial.provisional_youtube_id = youtubeId;
+                favorites.delete(provisionalKey);
+                favorites.set(officialKey, savedOfficial);
+                favoritesMigrated = true;
+              }
+            }
+            continue;
+          }
+          if (status !== 'active' || !String(row.name || '').trim()) continue;
+          row.provisional = true;
+          row._searchKeys = buildSearchKeys(row);
+          row._nameSearchInfo = normalizeSearchWithMap(String(row.name || ''));
+          songList.push(row);
+        }
+        if (favoritesMigrated) saveFavorites();
+      } catch (err) {
+        // The file is optional for sites that have not enabled provisional registrations.
+        if (!String(err).includes('404')) console.warn('仮譜面データを読み込めません:', err);
       }
     }
 
@@ -444,7 +485,7 @@
       applyChartImageButtonStatus(button, chartId);
       button.addEventListener('click', event => {
         event.stopPropagation();
-        if (!button.disabled) { setSongFields(item); fetchAndSaveChart(item); }
+        if (!button.disabled) { setSongFields(item); if (item?.provisional) openProvisionalChart(item); else fetchAndSaveChart(item); }
       });
     }
 
@@ -500,6 +541,12 @@
       return -1;
     }
 
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[ch]);
+    }
+
     function highlightNormalizedMatch(originalName, normalizedInput, cachedInfo = null) {
       const info = cachedInfo || normalizeSearchWithMap(originalName);
       const inputChars = Array.from(normalizedInput);
@@ -513,7 +560,7 @@
       const matchStart = info.map[matchIndex];
       const matchEnd = info.map[matchIndex + inputChars.length - 1];
       if (matchStart == null || matchEnd == null) return originalName;
-      return originalName.slice(0, matchStart) + '<strong>' + originalName.slice(matchStart, matchEnd + 1) + '</strong>' + originalName.slice(matchEnd + 1);
+      return escapeHtml(originalName.slice(0, matchStart)) + '<strong>' + escapeHtml(originalName.slice(matchStart, matchEnd + 1)) + '</strong>' + escapeHtml(originalName.slice(matchEnd + 1));
     }
 
     function favoriteSnapshot(item) {
@@ -522,6 +569,9 @@
         name: String(item?.name ?? ''), diff: String(item?.diff ?? ''), level: String(item?.level ?? ''),
         url: String(item?.url ?? ''), youtube_id: String(item?.youtube_id ?? ''),
         youtube_ids: Array.isArray(item?.youtube_ids) ? item.youtube_ids.slice() : [],
+        provisional: Boolean(item?.provisional),
+        provisional_youtube_id: String(item?.provisional_youtube_id ?? ''),
+        youtube_url: String(item?.youtube_url ?? ''), speed: String(item?.speed ?? ''),
         // 数字だけの曲名を判定するときに必要な情報も保存する。
         bpm: item?.bpm ?? null, chain: item?.chain ?? null,
         composer: String(item?.composer ?? ''), notes_designer: String(item?.notes_designer ?? ''),
@@ -541,7 +591,7 @@
             if (!entry || typeof entry !== 'object' || !entry.item || typeof entry.item !== 'object') continue;
             const item = favoriteSnapshot(entry.item);
             const key = String(entry.key || chartIdentity(item));
-            if (key && item.name && item.url && isUsableSongRecord(item)) favorites.set(key, item);
+            if (key && item.name && (item.url || item.provisional) && isUsableSongRecord(item)) favorites.set(key, item);
           }
         }
       } catch (err) { console.warn('お気に入りを読み込めませんでした:', err); }
@@ -626,12 +676,12 @@
 
     function createSuggestionItem(song, normalizedInput = '') {
       const li = document.createElement('li');
-      const displayName = normalizedInput ? highlightNormalizedMatch(song.name, normalizedInput, song._nameSearchInfo) : String(song.name || '');
+      const displayName = normalizedInput ? highlightNormalizedMatch(song.name, normalizedInput, song._nameSearchInfo) : escapeHtml(String(song.name || ''));
       const diffColor = { MAS: "#a0a", ULT: "#862333", WE: "#273eba" }[song.diff] || "#333";
       li.innerHTML = `
         <button type="button" class="favorite-btn" aria-label="お気に入りに登録" title="お気に入りに登録">☆</button>
-        <span class="diff-label" style="background:${diffColor}">${song.diff}</span>
-        <span class="level-label">${song.level || '?'}</span>
+        <span class="diff-label" style="background:${diffColor}">${escapeHtml(song.diff)}</span>
+        <span class="level-label">${escapeHtml(song.level || '?')}</span>
         <span class="song-title">${displayName}</span>
         <button type="button" class="youtube-btn" title="YouTube動画リンクなし" aria-label="YouTube動画リンクなし" disabled>▶</button>
         <button type="button" class="direct-link-btn" title="画像情報を確認中" aria-label="画像情報を確認中" disabled>…</button>
@@ -687,6 +737,28 @@
     }
 
     document.getElementById('url').addEventListener('input', function () { clearHighlightIfEmpty('url'); });
+
+    async function openProvisionalChart(item) {
+      const chartId = chartIdForItem(item);
+      const info = getChartImageInfo(chartId);
+      if (!info || !info.image) return alert('この仮譜面の画像が登録されていません。');
+      const newTab = window.open('', '_blank');
+      if (!newTab) return alert('ポップアップがブロックされました。許可してください。');
+      newTab.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>読み込み中...</title></head><body style="margin:0;background:#171717;color:white;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;">画像を読み込み中...</body></html>');
+      newTab.document.close();
+      try {
+        const baseImage = await loadImage(info.image);
+        let overlayImage = null;
+        if (info.overlay) {
+          try { overlayImage = await loadImage(info.overlay); }
+          catch (overlayError) { console.warn('小節線オーバーレイを読み込めませんでした:', overlayError); }
+        }
+        renderChartImage(newTab, baseImage, item.name || chartId, { overlayImage, isGenerated: true });
+      } catch (err) {
+        newTab.document.body.textContent = '仮譜面画像の読み込みに失敗しました。';
+        console.error(err);
+      }
+    }
 
     async function fetchAndSaveChart(selectedItem = null) {
       const url = String(selectedItem?.url || document.getElementById('url').value).trim();
@@ -968,9 +1040,9 @@
         const li = document.createElement('li'); li.className = 'suggestion-item';
         li.innerHTML = `
           <button type="button" class="favorite-btn" aria-label="お気に入りに登録" title="お気に入りに登録">☆</button>
-          <span class="diff-label" style="background:${getColor(item.diff)}">${item.diff}</span>
-          <span class="level-label">${item.level || '?'}</span>
-          <span class="song-title">${item.name}</span>
+          <span class="diff-label" style="background:${getColor(item.diff)}">${escapeHtml(item.diff)}</span>
+          <span class="level-label">${escapeHtml(item.level || '?')}</span>
+          <span class="song-title">${escapeHtml(item.name)}</span>
           <button type="button" class="youtube-btn" title="YouTube動画リンクなし" aria-label="YouTube動画リンクなし" disabled>▶</button>
           <button type="button" class="direct-link-btn" title="画像情報を確認中" aria-label="画像情報を確認中" disabled>…</button>
         `;
